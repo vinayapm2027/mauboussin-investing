@@ -14,7 +14,7 @@ EBITDA leaves out taxes and the investment needed to maintain or grow a business
 
 ### Evidence to inspect
 
-In the study of 1,500 U.S. industrial companies, high-return, fast-growing firms had a median enterprise multiple of 13.3×. Low-return, fast-growing firms had a median of 8.7×. These are historical group statistics, with no direct application as a target multiple. [PDF pp. 11, exhibit 8](https://forum.valuepickr.com/uploads/default/original/3X/7/e/7ed59bb9de8cc50d290cd8ae2a50b0eec59f281d.pdf#page=11)
+In the 29 July 2018 snapshot of US industrial companies, using consensus three-year EBITDA growth and excluding negative EBITDA, high-return, fast-growing firms had a median enterprise multiple of 13.3×. Low-return, fast-growing firms had a median of 8.7×. These are historical group statistics, with no direct application as a target multiple. [PDF pp. 11, exhibit 8](https://forum.valuepickr.com/uploads/default/original/3X/7/e/7ed59bb9de8cc50d290cd8ae2a50b0eec59f281d.pdf#page=11)
 
 ## Applying the idea
 

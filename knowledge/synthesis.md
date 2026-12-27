@@ -23,6 +23,7 @@ Begin with [R154](notes/R154-return-on-invested-capital.md) and [R131](notes/R13
 | How is duration used? | Infer the years of excess returns compatible with price for a given operating forecast. | Evaluate duration alongside life cycle, observed persistence and a defined approach to terminal fade. |
 | What can go wrong? | Confuse an implied horizon with evidence of durability. | Hide much of the assumed advantage in the terminal period. |
 | Microsoft illustration | Roughly 17–20 implied years in the discussion on PDF p. 8. | Roughly 17–18 years under the March 2026 assumptions on PDF pp. 37–38. |
+| What happens at the cutoff? | Additional investment ceases to create value. The broad discussion on PDF p. 5 gives a longer duration than the specific estimate on p. 8. | The Microsoft example uses mid-year discounting, 2.5% long-run growth and a 0.20 fade rate. Continued advantage is built into the terminal calculation. |
 | What should we compare? | How changes in expectations affected the share price. | Whether the operating forecast and returns beyond the horizon are defensible. |
 
 The estimates are conditional observations at different dates. They cannot be joined into a continuous time series or treated as a successful 29-year forecast. [1997 note](notes/R002-competitive-advantage-period.md) · [2026 note](notes/R178-competitive-advantage-period.md).
@@ -30,5 +31,7 @@ The estimates are conditional observations at different dates. They cannot be jo
 ## 5 · Check plausibility and learn
 
 [R179](notes/R179-bayes-and-base-rates-2-0.md) disciplines the forecast with relevant history. Record the starting size, time frame, geography, inflation and acquisition convention. If no comparable sample is available, leave the frequency blank. [R084](notes/R084-outcome-bias-and-the-interpreter.md) disciplines the review. Preserve the original thesis and grade the decision before learning the share-price outcome.
+
+**India | [DMart](../examples/dmart.md).** Would a lower price per basket lead to more sales per square foot, or would customers simply spread the same purchases over more nearby stores? Connect the answer to capital tied up in new stores. Test the gap between the historical incremental return and the return assumed in the price exercise.
 
 **Result in the [Costco case](../examples/costco.md).** The historic return spread survives the tested cash assumptions. The one-year incremental return changes so much that substituting it for the forecast return would drive the answer. The next evidence to seek is unit-level cash returns after cannibalization.

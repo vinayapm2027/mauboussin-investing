@@ -15,8 +15,12 @@ pilot = {r["id"] for r in rows if r["study"] == "Pilot note"}
 assert len(pilot) == 10
 assert sum(int(r["pages"] or 0) for r in rows) == 386
 assert len({r["venue"] for r in rows if r["id"] in pilot}) == 5
+assert {r["id"] for r in rows if len(r["date"]) == 7} == {"R108", "R116"}
+assert sum(bool(r["councilCheck"]) for r in rows) == 47
 for r in rows:
-    assert datetime.date.fromisoformat(r["date"]).year == int(r["year"])
+    # A synthetic first day is used only by the parser to validate YYYY-MM.
+    iso = r["date"] + ("-01" if len(r["date"]) == 7 else "")
+    assert datetime.date.fromisoformat(iso).year == int(r["year"])
     assert r["title"] and r["topic"] and r["lead"] and r["dateBasis"]
     related = set(r["related"].split(" | "))
     assert len(related) == 3 and related <= ids and r["id"] not in related

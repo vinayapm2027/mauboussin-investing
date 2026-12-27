@@ -1,6 +1,30 @@
 # Milestone review protocol
 
-**Status** · Proposed independent review. No external model was asked to review the pilot. This file is a reusable brief for a future review.
+**27 December 2026 · Three Model Council reviews completed.** Perplexity Max ran the catalogue, methods and India questions in separate sessions, each with GPT-6.3 Astra, Claude Opus 5.5 and Gemini 4 Neon. Inputs were public links and review questions. The first two used the [original M1–M2 revision](https://github.com/vinayapm2027/mauboussin-investing/tree/e1779726c85429fb149fbc4141f3a6f890398d7d). The third tested the DMart numbers and assumptions against public filings before publication. Private session links and raw responses stay outside this repository.
+
+## Decisions after the reviews
+
+### 1 · Catalogue and editions
+
+All three matched 184 entries and agreed on the priority dates and Paul Johnson credit. The Council used archive data files, complementing our original live filter check. Astra reported matches for all 47 rows with weaker source access. Opus relied on some wrappers. Gemini could open fewer originals and preferred leaving more rows provisional. See the [coverage record](coverage.md) for row-level fields, two month-only dates, R036 and R109 contributor updates and the R156 printing warning. An externally reported match does not qualify an entry as studied. Full credit roles and all alternate copies still need checking.
+
+### 2 · Framework and Costco
+
+The models reproduced the FY26 proxy, the 35.85× ten-year limit and the 17.52% growth requirement under the case assumptions. They differed on year one. We retain a flat first year and label the 15 subsequent increases. Assuming an immediate increase requires a separate explanation of prior investment. Astra flagged a fixed default multiple in the script. It now follows the cash policy, with tests for both extremes. The original interactive calculator had already repriced cash.
+
+Opus and Gemini highlighted the 16% Costco example in [R170, exhibit 34](https://www.morganstanley.com/im/publication/insights/articles/article_measuringthemoat.pdf#page=53). We verified the calendar year and intangible adjustment and separated it from our proxy. The [revised case](../examples/costco.md) also tests leases, tariff refunds, awards, discount rate and the continuing value. Warehouse sales by opening year are available. Profit and cannibalisation by cohort remain unresolved.
+
+Two proposed changes failed direct checks. In [R178, exhibit 25](https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_theneglectedvaluedriver_ltr.pdf#page=41), Gemini used a 0.35 correlation as a fade rate. Retailing shows 0.19 fade and consumer staples distribution and retail 0.10. Neither is a Costco estimate. The Council synthesis also suggested page 47 for the [R175 formula](https://www.morganstanley.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_capitalallocation.pdf#page=46). A visual check confirms page 46. We retained it and clarified the input date for R131. Model access to some original reports varied. The 1997 and 2026 Microsoft examples use different terminal assumptions.
+
+### 3 · India and DMart
+
+All three reproduced the supplied baseline financial calculations. Astra cautioned against reading causation from aggregate data. Opus emphasised new-store maturation. Gemini attributed more of the annual density decline to the timing of openings. The [DMart case](../examples/dmart.md) uses the disclosed year-end area denominator, checks a matching quarter and proposes tests by store vintage and PIN code. It keeps the cause open.
+
+All three flagged bank deposits. Removing the three deposit lines reduces lagged ROIIC from 11.51% to 8.68%. We retain both definitions and an intermediate test. At full reinvestment for 20 years, the exact maximum is (1.25 ÷ 1.11) raised to 20, divided by 0.11, or 97.80×. This rejects one model's 98.18×. We checked the price with two historical services. An exchange daily file and store-level cash returns remain outstanding.
+
+### Retest and use
+
+Run `python tests/catalogue.py`, `node examples/dmart.mjs` and `node examples/costco.mjs`. Discounting economic profits is an algebraic cross-check on implementation. It cannot validate business assumptions. Use Council at milestones and for material disputes. Use calculations and direct evidence checks on every change.
 
 ## Choose the review method
 
@@ -26,10 +50,12 @@ Ask a separate synthesizer to preserve disagreement, minority findings and uncer
 
 > Using only the supplied public material, assess the specified milestone against the acceptance criteria. Independently identify the most consequential error you can substantiate. For each finding return the artifact and line or page, claim, exact evidence location, reproduction or counterexample, severity, recommended correction, and confidence. Distinguish missing access from a refutation. State the strongest reason your own objection might fail. Do not infer missing values. If no material issue is found, state which checks you actually completed.
 
-### First review packet
+### Reusable review packets
 
 - M1 — [Catalogue](../knowledge/research.csv), [coverage log](coverage.md), R002, R004, R005, R156, R175 and every row with a comment. Check whether the date and edition evidence justify each classification.
 - M2 — [Notes](../knowledge/notes/), [comparison](../knowledge/synthesis.md), [case](../examples/costco.md), [calculator](../examples/costco.mjs) and the two cited SEC filings. Recalculate the FY2026 denominator and the maximum ten-year multiple. Challenge the cash policy, lag, implied growth, and the mismatch between a quarterly average price and year-end balance sheet.
+
+- India — [DMart](../examples/dmart.md), [calculator](../examples/dmart.mjs) and the linked NSE filings. Reconcile deposit movements, lease treatment and time-weighted area. Determine what could refute each interpretation.
 
 Record version, models, evidence accessible to each, individual findings, dissent, adjudication and retest. Hold release of a disputed material calculation until resolved. Exclude credentials, private company data, unpublished source code and full third-party PDFs from external review packets. Use public links and our own analysis.
 

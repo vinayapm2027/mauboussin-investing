@@ -1,8 +1,16 @@
-# Mauboussin business analysis | Pilot 0.1
+# Mauboussin business analysis | Pilot 0.2
 
 This portable prompt tests a ten-paper workflow. It is a preview for calibration, with full skill installation and platform packaging reserved for later milestones.
 
 **Try it.** Supply this file, [the framework](../knowledge/synthesis.md), the [ten notes](../knowledge/notes/) and a dated filing or operating dataset to your AI assistant. In a limited context, include the two or three notes most relevant to the question. Never imply that a file or source was read unless it was accessible.
+
+**Start in India.** Use [Avenue Supermarts](../examples/dmart.md) and its linked filings. Run the question once without the case answers, then reconcile differences.
+
+> Analyze DMart at the 30 March 2026 closing price as a retrospective exercise. Use FY24–FY26 consolidated accounts in ₹ crore. Why might like-for-like sales rise while revenue per square foot falls? Calculate historical and lagged returns. At an assumed 11% cost of capital and 25% return on new investment over 20 years, solve for growth and the reinvestment burden. Show what happens at 12%. Identify a test that could disprove your explanation.
+
+**For India-listed companies** start with the NSE or BSE filing, ISIN or symbol, fiscal year-end and disclosure date. State standalone or consolidated for every series, reconcile subsidiary and minority interests and use the closing share count for the equity bridge. Separate operating and excess deposits, explain Ind AS lease treatment and check dilution, related-party transactions and promoter disclosures where material. Keep a nominal rupee hurdle with nominal rupee cash flows. Translate lakh, crore and per-share data before computing ratios. If backtesting, exclude later disclosures.
+
+**Compare with the [US case](../examples/costco.md).**
 
 > Analyze Costco at the FY2026 repurchase benchmark. Show how the handling of cash changes the result. Determine what growth the reference price requires, then challenge the assumption most likely to mislead me.
 

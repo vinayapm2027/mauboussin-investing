@@ -3,7 +3,7 @@
 An independent guide to analyzing businesses with research by Michael J. Mauboussin and collaborators. No affiliation with the authors or their employers. Original reports remain with their publishers.
 
 **Research pilot · 27 December 2026**  
-[Browse the 184-entry catalogue](knowledge/research.csv) · [Try the analysis protocol](pilot/analysis.md) · [Read the Costco case](examples/costco.md) · [Audit the sources](docs/coverage.md)
+[Start with DMart](examples/dmart.md) · [Browse the 184-entry catalogue](knowledge/research.csv) · [Try the analysis protocol](pilot/analysis.md) · [Read the Costco case](examples/costco.md) · [Audit the sources](docs/coverage.md) · [Council findings](docs/review.md)
 
 The [author’s archive](https://www.michaelmauboussin.com/#writing) contains 322 pieces. These 184 entries come from the Research filter. Ten reports have individual analytical notes. The other 174 are catalogue entries. This is an early research release, with a copyable analysis workflow. A packaged AI skill and public website are later milestones.
 
@@ -26,10 +26,10 @@ Read across the table to find the decision you face. Each note separates the pap
 
 ### A useful first exercise
 
-Start with [the 1997 paper](knowledge/notes/R002-competitive-advantage-period.md) and [the 2026 revisit](knowledge/notes/R178-competitive-advantage-period.md). Both use Microsoft. Similar implied horizons arise almost three decades apart. Compare business mix, forecast period, financing costs and the treatment of residual advantage. Then [apply the framework](knowledge/synthesis.md) to the economics of opening one additional warehouse.
+Start with [the 1997 paper](knowledge/notes/R002-competitive-advantage-period.md) and [the 2026 revisit](knowledge/notes/R178-competitive-advantage-period.md). Both use Microsoft. Similar implied horizons arise almost three decades apart. Compare business mix, forecast period, financing costs and the treatment of residual advantage. Then [apply the framework](knowledge/synthesis.md) to [DMart’s next store](examples/dmart.md). Track sales density, capital tied up in land and stock, and the returns required by a historical NSE price. Compare [Costco](examples/costco.md) after accounting for membership fees and lease conventions.
 
 ## Reproducibility
 
-Use Python 3 and Node.js 18 or newer, with no third-party packages. From the repository root run `python tests/catalogue.py` and `node examples/costco.mjs`. The checks cover the catalogue, note links, assumptions and model arithmetic. See [the review protocol](docs/review.md) for judgments that require primary-source evidence.
+Use Python 3 and Node.js 18 or newer, with no third-party packages. From the repository root run `python tests/catalogue.py`, `node examples/dmart.mjs` and `node examples/costco.mjs`. The checks cover the catalogue, note links, assumptions and model arithmetic. See [the review protocol](docs/review.md) for judgments that require primary-source evidence.
 
 The index credits Kevin Gee and Mayur Jain as described on the author’s site. Paper-specific attribution appears in the notes. No source PDFs are redistributed. For education only.
