@@ -2,11 +2,20 @@
 
 An independent guide to analyzing businesses with research by Michael J. Mauboussin and collaborators. No affiliation with the authors or their employers. Original reports remain with their publishers.
 
-**M3 · Research field guide · 27 December 2026**
+**M4 · Analytical framework library · 27 December 2026**
 
-[Start with the five Indian cases](examples/india-guide.md) · [Explore the research map](knowledge/atlas.md) · [Browse all 184 records](knowledge/research.csv) · [Use the analysis workflow](pilot/analysis.md) · [Audit the evidence](docs/coverage.md) · [Review decisions](docs/review.md)
+[Choose an analytical framework](frameworks/index.md) · [Use the decision memo](frameworks/worksheet.md) · [Start with the five Indian cases](examples/india-guide.md) · [Explore the research map](knowledge/atlas.md) · [Browse all 184 records](knowledge/research.csv) · [Use the analysis workflow](pilot/analysis.md) · [Audit the evidence](docs/coverage.md) · [Review decisions](docs/review.md)
 
-Every Research entry in the [archive snapshot](https://www.michaelmauboussin.com/#writing) has a reading, an application and a challenge. Ten are extended studies, 169 are concise notes based on accessible report text, and five draw on the Council’s page-level evidence pending local verification. Links distinguish authors’ research from our tests. This milestone covers the knowledge base. Platform packaging and the public web application follow separately.
+Every Research entry in the [archive snapshot](https://www.michaelmauboussin.com/#writing) has a reading, an application and a challenge. Ten are extended studies, 169 are concise notes based on accessible report text, and five draw on the Council’s page-level evidence pending local verification. Links distinguish authors’ research from our tests. The [18 methods](frameworks/index.md) connect every reading to business decisions. They include [formulas and timing conventions](frameworks/formulas.md), a decision tree, worked numbers, failure conditions and 36 checks. The independent bank and segment methods are project extensions. Installation, platform packaging and the public application follow separately.
+
+## Apply the framework
+
+- **Operating business** · Start with the [cash flow bridge](frameworks/cash-flow.md), separate [existing returns](frameworks/roic.md) from [new returns](frameworks/reinvestment.md) and [test what the price requires](frameworks/expectations.md).
+- **Lender or mixed group** · Use [opening equity and credit constraints](frameworks/lenders.md) or [value the segments](frameworks/segments.md) before comparing with group equity.
+- **Incomplete evidence** · Estimate [customer payback](frameworks/customers.md) or a [demand hurdle](frameworks/demand.md). Record which missing fact would permit a stronger conclusion.
+- **Reproducible methods** · [Reference implementation](frameworks/engine.mjs) and [regression checks](tests/frameworks.mjs). Monetary inputs must use consistent units and rates use decimals.
+
+## Research by theme
 
 - [Base rates and forecasting](knowledge/field-guide/base-rates-and-forecasting.md) · 20 notes
 - [Capital allocation](knowledge/field-guide/capital-allocation.md) · 19 notes
@@ -20,7 +29,9 @@ Every Research entry in the [archive snapshot](https://www.michaelmauboussin.com
 - [Skill and luck](knowledge/field-guide/skill-and-luck.md) · 6 notes
 - [Valuation and expectations](knowledge/field-guide/valuation-and-expectations.md) · 15 notes
 
-## Ten foundation studies
+## Reading guide
+
+### Ten foundation studies
 
 Read across the table to find the decision you face. Each note separates the paper’s argument and evidence from our application and challenge questions. Dates refer to the edition studied.
 
@@ -43,6 +54,6 @@ Start with [the 1997 paper](knowledge/notes/R002-competitive-advantage-period.md
 
 ## Reproducibility
 
-Use Python 3 and Node.js 18 or newer, with no third-party packages. From the repository root run `python tests/catalogue.py`, `node examples/dmart.mjs`, `node examples/india.mjs` and `node examples/costco.mjs`. The checks cover the catalogue, note links, assumptions and model arithmetic. See [the review protocol](docs/review.md) for judgments that require primary-source evidence.
+Use Python 3 and Node.js 18 or newer, with no third-party packages. From the repository root run `python tests/catalogue.py`, `node tests/frameworks.mjs`, `node examples/dmart.mjs`, `node examples/india.mjs` and `node examples/costco.mjs`. The checks cover the catalogue, note links, assumptions and model arithmetic. See [the review protocol](docs/review.md) for judgments that require primary-source evidence.
 
 The index credits Kevin Gee and Mayur Jain as described on the author’s site. Paper-specific attribution appears in the notes. No source PDFs are redistributed. For education only.

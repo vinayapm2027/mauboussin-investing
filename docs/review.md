@@ -42,6 +42,16 @@ On 27 December 2026 one additional Perplexity Max Model Council session used GPT
 
 Run `python tests/catalogue.py`, `node examples/dmart.mjs`, `node examples/india.mjs` and `node examples/costco.mjs`. Discounting economic profits is an algebraic cross-check on implementation. It cannot validate business assumptions. Use Council at milestones and for material disputes. Use calculations and direct evidence checks on every change.
 
+## M4 · Framework checks
+
+The [framework library](../frameworks/index.md) assigns one primary reading list to each of 184 archive entries. The five Council-supported entries remain separate from primary evidence. The routes and worked examples are the project’s synthesis. F17 and F18 are applications to lenders and groups.
+
+The independent calculation in [the tests](../tests/frameworks.mjs) starts with book capital, adds present values of annual economic profit charged on opening book, then adds the residual profit tail. It compares the resulting EV with direct discounted cash flow for 96 combinations of horizon, rate, return and reinvestment. Zero-spread and infeasible targets receive separate tests. Historical return measures use average capital while the forward residual model uses opening capital.
+
+Run `node tests/frameworks.mjs` alongside the M3 checks. The test enumerates 120 combinations of business, available evidence, price and question. This count represents rule combinations. Company examples remain a separate check. The tests cover the 18 methods, 36 checks, six case links, 184 primary assignments, the dated DMart and Costco examples, and adverse inputs. The arithmetic cannot establish that a forecast or accounting adjustment is commercially sound.
+
+For a separate external challenge, ask reviewers to test the underinvestment inference, lag choices, zero-spread case, treatment of changing minority claims, residual-income timing, incomplete lender data and acquisition mix. No M4 Model Council opinion is represented here.
+
 ## Choose the review method
 
 | Point | Check every time | Reserve for independent model review |

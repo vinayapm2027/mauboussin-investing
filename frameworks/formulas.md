@@ -1,0 +1,59 @@
+# Formula reference | units and timing
+
+[Framework library](index.md) · [Memo worksheet](worksheet.md)
+
+These are project conventions for reproducible comparisons. The linked methods distinguish research arguments, practical extensions and illustrative calculations. Use one currency, perimeter and unit throughout each equation. For example, ₹ per share × shares in crore = ₹ crore. One percentage point equals 100 basis points. The calculation code takes 12% as 0.12.
+
+## Operating returns and reinvestment
+
+| Measure | Calculation | Interpretation or stop rule |
+|---|---|---|
+| [F01](cash-flow.md) · Net operating profit after tax | Adjusted EBIT less operating taxes | Using EBIT × (1 − tax rate) is a proxy. Disclose financing and non-operating items. |
+| [F01](cash-flow.md) · Free cash flow to the firm | NOPAT less net operating reinvestment | Net investment includes capex less depreciation, working capital investment and other operating commitments. Reconcile deals separately. |
+| [F02](roic.md) · Invested capital | Operating assets less non-interest-bearing operating liabilities | Reconcile to financing capital net of non-operating assets. Do not use enterprise market value. |
+| [F02](roic.md) · Historical ROIC | NOPAT / average IC | Check against (NOPAT / sales) × (sales / average IC). Suppress if average IC is near zero or negative. |
+| [F02](roic.md) · Economic profit | NOPAT − WACC × capital | Average capital for the historical desk convention. Use opening capital in a forward roll-forward. |
+| [F03](intangibles.md) · Capitalised spend | Opening asset + qualifying spend − amortisation | Use one tax convention for profit and capital. Verify unchanged cash flow. |
+| [F04](reinvestment.md) · Lagged ROIIC | Change in NOPAT / preceding change in IC | Three capital dates for one year. Withhold if the denominator is within measurement uncertainty or nonpositive. |
+| [F04](reinvestment.md) · Required reinvestment | Growth / prospective incremental return | Constant return, one-period lag. A share over 100% needs funding or different assumptions. |
+| [F05](moat.md) · Entry hurdle | Annual avoidable costs / contribution per unit | Both at the same operating scale. Add the required capital charge for economic break-even. |
+| [F06](demand.md) · Value per unit growth | (1 + value growth) / (1 + unit growth) − 1 | Same product scope. Zero ending volume makes the ratio undefined. |
+| [F07](customers.md) · Customer NPV | Discounted survival-weighted cash contribution less acquisition cost | Include service costs and incremental investment. Avoid applying survival twice. |
+
+## Allocating funds and valuing claims
+
+| Measure | Calculation | Interpretation or stop rule |
+|---|---|---|
+| [F08](capital-allocation.md) · Deal value to buyer | PV of net benefits − premium − PV of integration costs | Use one control perimeter and a standalone baseline. |
+| [F08](capital-allocation.md) · Annual savings hurdle | Upfront premium and costs × k / (1 − (1 + k)^−n) | n equal year-end payments at positive rate k. Multiply by (1 + k)^d for a delay of d years. |
+| [F09](distributions.md) · Post-buyback value per share | (Equity value − cash used) / (shares − shares retired) | Cash purchase, no other changes. Remaining shares must be positive. |
+| [F10](cost-of-capital.md) · Enterprise bridge | Ordinary equity + other operating claims − non-operating assets | Use compatible treatment of leases, preferred claims and minority interests. |
+| [F10](cost-of-capital.md) · Two-source WACC | E / (D + E) × ke + D / (D + E) × kd × (1 − T) | Market weights and applicable debt tax benefit. Match cash-flow currency and inflation. |
+| [F11](expectations.md) · Continuing value at H | NOPAT next year × (1 − g / r) / (WACC − g) | Constant perpetual reinvestment return r with WACC above g. Require positive r and feasible funding. |
+| [F12](base-rates.md) · Posterior probability | prior × sensitivity / (prior × sensitivity + (1 − prior) × false-positive rate) | Undefined if the signal has zero probability. No unverified priors. |
+| [F13](scenarios.md) · Expected present value | Sum of state weight × present value | Mutually exclusive exhaustive states. Weights sum to one. |
+| [F13](scenarios.md) · Break-even favourable probability | (Price − low value) / (high value − low value) | Unequal outcomes. Outside 0–1 means no feasible two-state explanation. |
+| [F14](markets.md) · Exit time | Units / (stressed daily volume × participation rate) | Check market impact and available trading windows. |
+| [F15](decisions.md) · Brier loss | (Forecast probability − observed zero or one)^2 | Score comparable events against a prespecified baseline. |
+| [F16](incentives.md) · Incremental receivables proxy | Annual credit sales × extra days / 365 | Holds the daily revenue rate constant. Test seasonality. |
+| [F17](lenders.md) · Historical ROE | Attributable profit / average matching equity | Report the exact book convention and exceptional items. |
+| [F17](lenders.md) · Equity value | Opening book + PV of future residual income | Use opening equity for the annual charge. Include a tail and reconcile clean surplus. |
+| [F18](segments.md) · Segment effect | Sum over segments of prior weight × change in margin | Mix effect uses current margin × change in weight. Show rounding and eliminations. |
+
+## Reproduce a price rather than asserting one
+
+Let N be normalised profit for year 1, g the explicit annual profit growth rate, r the return on incremental investment, k the WACC and H the number of years of investment. The historical desk examples use end-year timing.
+
+1. Start year 1 with N. In each year distribute profit × (1 − g / r). Invest the balance and earn the first incremental profit next year.
+2. Discount each distribution using its year number. At H add the present value of N × (1 + g)^H / k. Growth subsequently stops, while ending earnings persist. This is a particular continuing regime. It differs from a rapid erosion of existing margins.
+3. Evaluate both endpoints, g = 0 and g = r. For positive r above k, the multiple increases with g. Below k the ordering reverses. A higher reinvestment share can destroy value. At r = k every feasible growth path in this model gives N / k. Price either fails to fit or leaves growth indeterminate.
+4. If target EV is outside the two endpoint values, report the interval and no solution. Otherwise bisect within [0, r] only when a unique solution exists. For other cash-flow shapes test monotonicity and possible multiple roots.
+5. Deduct the net claims adjustment from the reconstructed EV and divide by ending shares. Report the resulting price error, terminal share, implied business scale and at least one alternative path. A valuation identity does not establish commercial feasibility.
+
+**Tail check.** At perpetual r = k the general continuing value collapses to next year’s NOPAT / k for any feasible g below k. For a separate stress, reduce sustainable ending profit by 20% with the earlier cash flows held fixed. EV then falls by 20% of the base tail share. Treat this as a sensitivity. A forecast needs an explicit path for margin erosion.
+
+**Lender check.** Under clean surplus, start with opening common book. Add attributable earnings and net equity issued, subtract dividends. Annual residual = earnings − required equity return × opening book. Discount residuals, then add opening book and the discounted value of subsequent residuals. A zero tail assumes no further excess returns. Adjust material dirty-surplus items and changing owner claims before interpreting per-share value.
+
+**Independent support** · [Terminal growth and reinvestment](https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/termvalue.pdf#page=13) · [Financial firm valuation](https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/finfirm09.pdf) by Aswath Damodaran. See [F11](expectations.md) and [F17](lenders.md) for the project’s choices.
+
+**Implementation** · [Reference functions](engine.mjs) for route selection, returns, claim bridge, reverse DCF, Bayes, scenario aggregation and lender residual income. Every claim adjustment is explicit, including a documented zero. The returns function accepts an absolute uncertainty bound in the same units as capital. A null result means the measure was withheld or undefined. The model never fills a missing input with a reported zero.

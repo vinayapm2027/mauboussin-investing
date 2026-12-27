@@ -1,5 +1,7 @@
 # How much profitable growth does a price require?
 
+[Choose a framework](../frameworks/index.md) · [Review the formulas](../frameworks/formulas.md) · [Write the decision memo](../frameworks/worksheet.md)
+
 The ten foundation reports lead into the [research map](atlas.md) and [India guide](../examples/india-guide.md). This sequence and its decision rules are the project’s own interpretation.
 
 ## 1 · Measure the economics of the existing business
