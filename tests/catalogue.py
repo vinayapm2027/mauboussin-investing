@@ -59,5 +59,7 @@ for p in chapters:
 assert found|pilot==ids
 for p in root.rglob('*.md'):
     for path,rid in re.findall(r'\]\(([^)#]+\.md)#(r\d{3})\)',p.read_text(encoding='utf-8')):
+        if path.startswith(('https://','http://')):
+            continue  # Portable references also link to a pinned GitHub revision.
         assert '\n## '+rid.upper()+'\n' in (p.parent/path).read_text(encoding='utf-8'),(p,path,rid)
 print('Passed 184 unique readings, 11 themes, 5 Council labels, archive links, related IDs and chapter anchors.')

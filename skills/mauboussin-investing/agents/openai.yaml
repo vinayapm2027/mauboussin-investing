@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mauboussin Investing"
+  short_description: "Test business quality and the growth a price requires"
+  default_prompt: "Use $mauboussin-investing to analyse a company, challenge my thesis and identify the evidence that would change the conclusion."

@@ -1,0 +1,13 @@
+Original educational content © 2026 Mauboussin Investing contributors
+
+This project's original educational materials are licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Credit Mauboussin Investing contributors, link the licence and identify
+changes. Third-party works, company filings and market data are excluded.
+Software is covered separately under MIT. See the project notice for
+the scope of each licence and an attribution example.
+
+https://github.com/vinayapm2027/mauboussin-investing

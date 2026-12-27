@@ -3,6 +3,8 @@
 **Avenue Supermarts Limited · NSE DMART · India · Year ended 31 March 2026**  
 Historical teaching case. Figures are consolidated and in ₹ crore unless labelled otherwise. One crore equals 10 million. An independent application of the research, with no investment recommendation.
 
+> **Retrospective case.** The 30 March 2026 price precedes the 31 March year-end. The board approved the audited figures on [2 May 2026](https://api.dmartindia.com/corporate/content/file/v1/3/agOkw8H5wxhsBWvm0gbYA7C51777722428/ASL%20-%20Financial%20Results%20for%20Q4%20%26%20Year%20FY%2026.pdf#page=1). The annual report and September update came later still. For a decision on 30 March exclude those results, identify the last then-public disclosures and withhold affected estimates. The bundled case illustrates hindsight. It does not reconstruct what the market knew that day.
+
 ## The decision
 
 Would you approve another round of store openings on the evidence available? I would ask first for the cash return on stores opened two to four years ago, including any business taken from nearby DMarts. **An extra 85 stores and higher sales at established outlets are encouraging. Capital productivity is the harder test.** Our estimate of return on invested capital fell from 12.88% to 12.29%.

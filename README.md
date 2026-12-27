@@ -1,12 +1,45 @@
-# The Mauboussin Project
+# Mauboussin Investing
 
-An independent guide to analyzing businesses with research by Michael J. Mauboussin and collaborators. No affiliation with the authors or their employers. Original reports remain with their publishers.
+**What must the next DMart store earn for expansion to pay off?** This independent research library and AI skill helps you test questions like this using the published work of Michael J. Mauboussin and his collaborators.
 
-**M4 · Analytical framework library · Council review completed 27 December 2026**
+[**Download the complete kit**](https://github.com/vinayapm2027/mauboussin-investing/releases/download/v1.0.0/Mauboussin-Cross-Platform.zip) · [Offline setup guide](https://github.com/vinayapm2027/mauboussin-investing/releases/download/v1.0.0/Mauboussin-Setup-Guide.html) · [All v1.0.0 downloads](https://github.com/vinayapm2027/mauboussin-investing/releases/tag/v1.0.0)
 
-[Choose an analytical framework](frameworks/index.md) · [Use the decision memo](frameworks/worksheet.md) · [Start with the five Indian cases](examples/india-guide.md) · [Explore the research map](knowledge/atlas.md) · [Browse all 184 records](knowledge/research.csv) · [Use the analysis workflow](pilot/analysis.md) · [Audit the evidence](docs/coverage.md) · [Review decisions](docs/review.md)
+**184 Research entries** · **18 methods** · **36 decision checks** · **5 Indian cases and 1 US comparison** · Snapshot of 27 December 2026
 
-Every Research entry in the [archive snapshot](https://www.michaelmauboussin.com/#writing) has a reading, an application and a challenge. Ten are extended studies, 169 are concise notes based on accessible report text, and five draw on the Council’s page-level evidence pending local verification. Links distinguish authors’ research from our tests. The [18 methods](frameworks/index.md) connect every reading to business decisions. They include [formulas and timing conventions](frameworks/formulas.md), a decision tree, worked numbers, failure conditions and 36 checks. The independent bank and segment methods are project extensions. Installation, platform packaging and the public application follow separately.
+## Start here
+
+**For readers** — [Start with DMart](examples/dmart.md), [explore all five Indian businesses](examples/india-guide.md) or [choose a method](frameworks/index.md). You can read the entire collection here without installing software.
+
+**For AI users** — Choose your platform below. Upload only its named ZIP in a native skill importer. Leave that ZIP compressed. To use documents instead, extract the complete kit and open `Mauboussin/START-HERE.md`. GitHub’s automatic source archives are for developers. Review [the skill and calculator](skills/mauboussin-investing/) before enabling them.
+
+| Platform | Direct download | Where to start |
+| --- | --- | --- |
+| Perplexity | [Computer skill](https://github.com/vinayapm2027/mauboussin-investing/releases/download/v1.0.0/Mauboussin-Perplexity.zip) | Computer → Plugins → Add custom → Upload plugin or skill. Projects offer a document route. |
+| Claude | [Claude skill](https://github.com/vinayapm2027/mauboussin-investing/releases/download/v1.0.0/Mauboussin-Claude.zip) | Enable skills and code execution, then Plugins → Add → Upload plugin. A Project can use the text files. |
+| Gemini | [Gemini skill](https://github.com/vinayapm2027/mauboussin-investing/releases/download/v1.0.0/Mauboussin-Gemini.zip) | Customize → Skills → Create → Upload. Review the contents and finish with Create. |
+| ChatGPT | [ChatGPT skill](https://github.com/vinayapm2027/mauboussin-investing/releases/download/v1.0.0/Mauboussin-ChatGPT.zip) | Where enabled, Skills → Add → Upload from your computer. Otherwise use a Project. |
+| Gemini Notebook (formerly NotebookLM) | [Complete kit](https://github.com/vinayapm2027/mauboussin-investing/releases/download/v1.0.0/Mauboussin-Cross-Platform.zip) | Add selected files from Knowledge as sources. Keep the answer key out. |
+| Other assistants and APIs | [Complete kit](https://github.com/vinayapm2027/mauboussin-investing/releases/download/v1.0.0/Mauboussin-Cross-Platform.zip) | Start with Universal/System-Prompt.md. The optional selector prepares context offline. |
+
+[Setup, plan limits and troubleshooting](platforms/README.md) · [SHA-256 checksums](https://github.com/vinayapm2027/mauboussin-investing/releases/download/v1.0.0/SHA256SUMS.txt) · [Build and verification](docs/release.md) · [Changelog](CHANGELOG.md)
+
+**Validation status.** An earlier ChatGPT installation completed one live fictional exercise. The release packages are checked locally. New installations and the behaviour of individual AI services remain unverified. A provider account or paid capability may be required. No API key is needed to read the files or run the local calculations.
+
+## Try a first question
+
+> Use the bundled DMART case as a retrospective study on 27 December 2026. How does the treatment of bank deposits change the return on new capital? Show the figures in ₹ crore. Cite F04 and R154 with a page reference. What evidence would you want before approving another store?
+
+A grounded answer should distinguish the estimated lagged return of **8.68% excluding three deposit lines** from **11.51% retaining them**. Neither figure establishes what a new store will earn. Ask for cash returns by store age and the sales lost by nearby stores. [Check the case arithmetic](examples/dmart.md).
+
+**Change the cutoff to 30 March 2026.** The model should withhold calculations that require the full FY26 results. The year ended on 31 March and the board approved the results on 2 May. Separate information available on the trading date from any later reconstruction.
+
+## What the collection covers
+
+[Research map](knowledge/atlas.md) · [All 184 entries](knowledge/research.csv) · [Decision memo](frameworks/worksheet.md) · [Analysis workflow](pilot/analysis.md) · [Evidence audit](docs/coverage.md) · [Review decisions](docs/review.md)
+
+The [author’s archive](https://www.michaelmauboussin.com/#writing) is the basis for 10 extended studies, 169 concise notes and **five indirect leads**. R015, R017, R024, R025 and R027 still need first-hand verification and cannot support a conclusion. Some publication dates are provisional or month-only. Links include third-party copies outside our control. Prefer author and publisher copies where available.
+
+The [methods](frameworks/index.md) connect each reading to business decisions and give [formulas](frameworks/formulas.md), worked numbers, limitations and checks. The bank and segment methods are project extensions. The cases are independent historical analyses.
 
 ## Apply the framework
 
@@ -52,8 +85,12 @@ Read across the table to find the decision you face. Each note separates the pap
 
 Start with [the 1997 paper](knowledge/notes/R002-competitive-advantage-period.md) and [the 2026 revisit](knowledge/notes/R178-competitive-advantage-period.md). Both use Microsoft. Similar implied horizons arise almost three decades apart. Compare business mix, forecast period, financing costs and the treatment of residual advantage. Then [apply the framework](knowledge/synthesis.md) to [DMart’s next store](examples/dmart.md). Track sales density, capital tied up in land and stock, and the returns required by a historical NSE price. Compare [Costco](examples/costco.md) after accounting for membership fees and lease conventions.
 
-## Reproducibility
+## Reproduce and contribute
 
-Use Python 3 and Node.js 18 or newer, with no third-party packages. From the repository root run `python tests/catalogue.py`, `node tests/frameworks.mjs`, `python tests/valuation.py`, `node examples/dmart.mjs`, `node examples/india.mjs` and `node examples/costco.mjs`. The checks cover the catalogue, note links, assumptions and model arithmetic. See [the review protocol](docs/review.md) for judgments that require primary-source evidence.
+Use Python 3.9+ and Node.js 18+ with no third-party dependencies. From the repository root run `python scripts/release.py --test`. See [validation and release instructions](docs/release.md) for builds, checksums and the limits of testing. See [contributing](CONTRIBUTING.md) to report a source correction or suggest a case.
 
-The index credits Kevin Gee and Mayur Jain as described on the author’s site. Paper-specific attribution appears in the notes. No source PDFs are redistributed. For education only.
+## Credit and reuse
+
+The index credits Kevin Gee and Mayur Jain as described on the author’s site. See each note for paper-specific attribution. The authors, their employers and the businesses discussed have no affiliation with this independent educational project. No endorsement is implied. This material provides education only. It gives no investment advice, recommendations or price targets.
+
+[MIT for software](LICENSE) · [CC BY 4.0 for original educational materials](LICENSE-CC-BY-4.0.txt) · [Scope and suggested attribution](skills/mauboussin-investing/LICENSE.md). Third-party works remain outside these grants. We link to source publications and distribute no original PDFs.

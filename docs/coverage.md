@@ -1,6 +1,12 @@
 # Coverage record | 27 December 2026
 
-## M3 reading status
+## How to read this snapshot
+
+The snapshot contains 184 Research entries. For 137 the catalogue field `dateBasis` is Document. Check the remaining date bases before relying on day-level precision. R108 and R116 use months. Links lead to author, publisher or third-party locations. We do not control third-party copies or assert redistribution rights. Use a publisher or library copy where possible. A URL is a research lead, not proof of access or permission.
+
+R015, R017, R024, R025 and R027 are indirect leads without first-hand verification. Do not use any of them as support for a conclusion.
+
+## Reading status
 
 The [research map](../knowledge/atlas.md) covers all 184 entries. Every entry has an interpretation, a business application, a way to challenge it and links to related work. Evidence depth varies.
 
@@ -58,7 +64,7 @@ A retrieval failure does not prove a dead link. Some WordPress URLs redirect, so
 
 The [Council review](review.md) reconciled 184 records, including three supplied separately by the archive. The account of what an external reviewer found is in **councilCheck** for the 47 records without primary document matches in our original access check. The synthesis reported a matching original for each, 45 with a day and two with a month. Reviewers had different file access. Preserve the original **access** field until each document is checked directly. A blank councilCheck means the row was already in the 137.
 
-- R036 lists Kristen Bartholdson in the [front-page contact block](https://www.trendfollowing.com/whitepaper/mauboussin.pdf). R109 credits are corroborated in the notes to [Expectations Investing](https://www.perpustakaan.usni.ac.id/index.php?bid=7822&fid=350&p=fstream-pdf#page=259). Verify roles on the respective reports before assigning co-authorship.
+- R036 lists Kristen Bartholdson in the [front-page contact block](https://www.trendfollowing.com/whitepaper/mauboussin.pdf). For R109 consult the endnotes to *Expectations Investing* through a lawful copy, then confirm roles against the report. Verify roles on the respective reports before assigning co-authorship.
 - Collected text corroborates a Kristen Bartholdson listing for R034–R035, R037–R038 and R040–R044, a Dan Callahan listing for R092 and R121, Darius Majd on R121 and the joint byline on R108. R095 roles still need verification. The external reports differ on the total count of missing credits. A cover contact alone is insufficient.
 - R156 has a further printing risk within the 2022 edition. The Cove Street copy shows 1985–2021 for exhibits 10 and 11 on PDF p. 12. Check the archive printing against these exhibits before combining figures. R175 is a separate update.
 

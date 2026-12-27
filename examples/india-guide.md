@@ -4,7 +4,7 @@ Choose the question most likely to change your conclusion. Each case holds the r
 
 | Company | Question | First test |
 |---|---|---|
-| [DMart](dmart.md) | How productive must new stores be? | Solve for growth at a dated NSE price. Vary cash treatment and duration. |
+| [DMart](dmart.md) | How productive must new stores be? | Test a historical price retrospectively. Exclude later releases from any as-of analysis. Vary cash treatment and duration. |
 | [Asian Paints](asian-paints.md) | Did volume defend realisation? | Reconcile value and volume within domestic decorative paint. |
 | [Titan](titan.md) | Why did quarterly and annual margins diverge? | Hold geography weights fixed. Isolate the acquisition boundary. |
 | [HDFC Bank](hdfc-bank.md) | Did reported profit cover an equity hurdle? | Pick a defensible equity denominator. Stress credit costs and funding. |

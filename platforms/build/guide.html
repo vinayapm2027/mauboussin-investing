@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-IN"><!--
+@@MIT@@
+--><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Mauboussin Investing · Setup guide</title>
+<style>
+:root{--bg:#f6f4ec;--ink:#142f30;--muted:#52645d;--paper:#fffefa;--rule:#d5dcd3;--accent:#934821;--mint:#e3ede4;--deep:#114844}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.57 "Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fffdf2;border-bottom:4px solid #c78656}
+.wrap{max-width:1170px;margin:auto;padding:0 34px}header .wrap{padding-top:26px;padding-bottom:29px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center} .top{justify-content:space-between;color:#c8dbd2;font-size:13px} .brand,.k{font:700 11px/1.45 "Segoe UI",Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.brand{color:#edbd8b}.k{color:var(--accent)} h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.028em;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,55px);margin:16px 0 9px}h2{font-size:clamp(30px,4vw,42px);margin-top:7px}h3{font-size:25px;margin-top:9px}header p{color:#d9e7de;margin:0;max-width:790px}p{margin:.6em 0 .9em}
+main.wrap{display:grid;grid-template-columns:224px minmax(0,1fr);gap:46px;padding-top:34px;padding-bottom:40px}
+nav{position:sticky;top:20px;align-self:start;max-height:96vh;overflow:auto}
+nav .k{display:block;margin:1px 0 10px 11px}nav .sec{border-top:1px solid var(--rule);padding-top:18px;margin-top:13px}
+button,select{cursor:pointer;color:var(--deep);font:600 14px/1.42 "Segoe UI",Arial,sans-serif;padding:10px 14px;background:transparent;border:1px solid #afc2b9;border-radius:6px;overflow-wrap:anywhere;max-width:100%}
+button:hover,summary:hover{background:#e2ece4;color:#14342f}button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #c3713e;outline-offset:3px}
+nav button{display:flex;border:1px solid transparent;align-items:center;gap:10px;width:100%;text-align:left;padding:10px;font-size:15px;line-height:1.3}
+nav button small{font:12px/1.5 ui-monospace,Consolas,monospace;opacity:.8}nav button[aria-pressed=true],button.primary{background:var(--deep);border-color:var(--deep);color:white}button.primary:hover{background:#126860}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:22px 26px;margin:18px 0}.card>:last-child{margin-bottom:0}.sub{font-size:14px;color:var(--muted)}
+.call{border-left:3px solid #ba764c;background:#f3e9db;padding:14px 20px;margin:18px 0}.sage{background:var(--mint);border-color:#65897a}
+a{color:var(--deep);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--accent)}li{padding-left:5px;margin:10px 0}ol{padding-left:22px}li::marker{font-weight:700;color:var(--accent)}
+details{border-top:1px solid var(--rule);margin-top:15px}summary{font-weight:600;cursor:pointer;padding:12px 0}details p{margin-top:0}
+textarea,pre{font:14px/1.55 Consolas,monospace;background:#fff;border:1px solid #becbc4;border-radius:5px;display:block;padding:14px;width:100%;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;resize:vertical}
+label{display:block;font-weight:600;margin-bottom:8px}.example{font-family:Georgia,serif;font-size:19px;line-height:1.48;margin:13px 0 18px}
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.files button{text-align:left;background:#f3f7f4;font:14px/1.45 Consolas,monospace}.files button:hover{background:#e4eee4}
+#notice{position:fixed;bottom:18px;right:18px;max-width:90vw;background:var(--deep);color:white;border-radius:6px;padding:12px 18px;box-shadow:0 6px 25px #21352d20;z-index:2}#notice:empty{display:none}
+#panel{min-width:0;overflow-wrap:anywhere}.tail{border-top:1px solid var(--rule);padding:18px 0 12px;font-size:13px;color:var(--muted)}.route{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}
+@media(max-width:790px){.wrap{padding:0 19px}main.wrap{grid-template-columns:1fr;gap:19px;padding-top:18px}nav{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;max-height:none}nav button{font-size:14px;padding:9px 7px;border:1px solid var(--rule)}nav .k,nav .k.sec{display:none}.card{padding:17px}.files{grid-template-columns:1fr}.top{gap:3px}h1{margin-top:10px}header .wrap{padding-top:20px;padding-bottom:21px}}
+@media print{nav,button,.route,#notice{display:none!important}header,header p,.brand,.top{background:white;color:var(--ink)}main.wrap{display:block}.card{break-inside:avoid}body{background:white}}
+</style></head>
+<body><header><div class="wrap"><div class="row top"><span class="brand">Independent research &nbsp; / &nbsp; Setup guide</span><span>v1.0.0 &nbsp; · &nbsp; 27 December 2026</span></div>
+<h1>Mauboussin Investing</h1><p>184 research entries &nbsp; · &nbsp; 18 methods &nbsp; · &nbsp; 6 business cases, including 5 from India</p></div></header>
+<main class="wrap"><nav id="nav" aria-label="Setup and verification"></nav><div><section id="panel" aria-live="polite"></section>
+<noscript>Open START-HERE.md in the distribution for the complete guide without JavaScript.</noscript>
+<div class="tail">The guide works offline. Download buttons save local copies. No files are sent to any provider. Documentation links open external sites. Code under MIT · Original educational material under CC BY 4.0 · See About this edition.</div></div></main>
+<div id="notice" role="status"></div><script type="application/json" id="payload">@@DATA@@</script>
+<script>
+'use strict';
+const d=JSON.parse(document.getElementById('payload').textContent),c=d.copy,ui=document.getElementById('panel'),nav=document.getElementById('nav');
+const el=(tag,txt='',cl='',parent=ui)=>{let n=document.createElement(tag);if(txt)n.textContent=txt;if(cl)n.className=cl;parent.append(n);return n};
+const btn=(parent,txt,fn,cl='')=>{let b=el('button',txt,cl,parent);b.type='button';b.onclick=fn;return b};
+let timer,active='Perplexity',route='docs';
+function tell(s){const n=document.getElementById('notice');n.textContent=s;clearTimeout(timer);timer=setTimeout(()=>n.textContent='',4200)}
+function download(path){
+ const raw=atob(d.assets[path]),bytes=Uint8Array.from(raw,b=>b.charCodeAt(0));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:path.endsWith('.zip')?'application/zip':'application/octet-stream'}));a.download=path.split('/').pop();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function save(parent,path,label='',primary=false){return btn(parent,'↓  '+(label||path.split('/').pop()),()=>download(path),primary?'primary':'')}
+function copy(parent,text,label='Copy prompt'){
+ btn(parent,label,async()=>{try{await navigator.clipboard.writeText(text);tell('Copied to clipboard')}catch{
+ let a=el('textarea','','',parent);a.readOnly=true;a.rows=6;a.value=text;a.setAttribute('aria-label','Text to copy');a.focus();a.select();
+ try{if(document.execCommand('copy')){a.remove();tell('Copied to clipboard');return}}catch{}
+ tell('Text selected. Press Ctrl+C or ⌘C.');a.onblur=()=>a.remove()}},'primary')
+}
+function details(parent,title,txt){let box=el('details','','',parent);el('summary',title,'',box);if(txt)el('p',txt,'',box);return box}
+function card(k,name){let box=el('div','','card');el('div',k,'k',box);el('h3',name,'',box);return box}
+function files(parent){let grid=el('div','','files',parent);d.knowledge.forEach(p=>save(grid,p))}
+function promptBox(k,name,txt){let box=card(k,name);el('p',txt,'example',box);copy(box,txt);return box}
+function steps(box,items){let ol=el('ol','','',box);items.forEach(s=>el('li',s,'',ol))}
+function title(k,h,txt){el('div',k,'k');el('h2',h);el('p',txt)}
+function go(key){active=key;route=['ChatGPT','Gemini'].includes(key)?'native':'docs';render();if(window.innerWidth<791)ui.scrollIntoView({block:'start'});else window.scrollTo(0,0)}
+function platform(key){
+ let p=d.guide[key],native=route==='native'&&p.native;
+ title(p.mode,p.title,p.use);
+ if(p.native){let row=el('div','','route');[['docs',key==='Perplexity'?'Project / Space':key==='Gemini'?'Workspace Gem':'Project'],['native',key==='ChatGPT'?'Installed or new skill':'Native skill']].forEach(([r,n])=>{let b=btn(row,n,()=>{route=r;render()},route===r?'primary':'');b.setAttribute('aria-pressed',String(route===r))})}
+ el('p',p.need,'sub');
+ let a=card('01  /  Setup',native?'Use the skill archive':key==='Universal'?'Prepare your context':'Add the instructions');
+ if(native){
+ if(key==='Gemini')el('p','Use this route for personal accounts. If Skills is missing, try the Other AI & APIs instructions in a new chat with selected sources.','call sage',a);
+ if(key==='ChatGPT')el('p',p.setup[0],'call sage',a);
+ steps(a,p.native);save(a,'Native/'+key+'/mauboussin-investing.zip',key+' skill ZIP',true);
+ el('p','The archives have the same filename. Keep each in its own platform folder. Upload only the ZIP for this route.','sub',a);
+ }else{
+ steps(a,p.setup);let row=el('div','','row',a);copy(row,p.text,'Copy instructions');save(row,p.file);
+ let box=details(a,'Read the instructions');el('pre',p.text,'',box);
+ if(key==='Universal'){let more=el('div','','row',a);save(more,'Universal/prepare_context.py');save(more,'Universal/README.md','Developer guide');el('pre','python Universal/prepare_context.py F02 F04 R154 -q "What should the next plant earn?"','',a)}
+ let b=card('02  /  Knowledge','Select the seven source files');el('p','Use the Knowledge folder in the distribution or save each file below. Keep the guide and answer key private.','',b);files(b);
+ let short=details(b,'If the instruction field is too short',c.short);copy(short,c.short,'Copy short version');save(short,'Instructions/Short.txt');
+ }
+ promptBox((native?'02':'03')+'  /  First question','Try a historical case',(native?'Use mauboussin-investing and its bundled references. ':'')+(native?p.example.replace('in 03','in the cases reference').replace('Project files','the bundled references'):p.example));
+ el('p',p.limit,'call');btn(ui,'Run the setup checks →',()=>go('Checks'),'primary');
+ details(ui,'Update an existing setup',p.upgrade+' '+c.update);
+ let refs=el('div','','row tail');p.docs.forEach(([label,url])=>{let a=el('a',label+' ↗','',refs);a.href=url;a.target='_blank';a.rel='noopener noreferrer'});
+}
+function render(){
+ ui.replaceChildren();
+ [...nav.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===active)));
+ if(d.guide[active]){platform(active);return}
+ if(active==='Checks'){
+ title('Validation','Can the model show its work?',c.validation);let r=el('div','','row');save(r,'Checks/Questions.md');save(r,'Checks/Answers.md');
+ d.checks.forEach(([name,which,q,a],i)=>{let b=promptBox('0'+(i+1)+'  /  Files '+which,name,q);details(b,'Reveal the answer key',a)});
+ }else if(active==='Study'){
+ title('Research','Choose a reading path','Each number refers to one knowledge file. Select the listed files in a notebook or ask another assistant to use only those sections.');
+ d.paths.forEach(([name,which,q])=>promptBox('Files '+which,name,q));promptBox('Your own research','Start a company analysis',c.decision);files(ui)
+ }else{
+ title('v1.0.0','What is included',c.scope);el('p',c.start);el('p',c.safety,'call');el('h3','What has been checked');el('p',c.testing);save(ui,'Checks/Review.md','Portability review');save(ui,'LICENSE.md','Licence and attribution');el('h3','Changing versions');el('p',c.update);save(ui,'START-HERE.md','Complete Markdown guide',true);el('p',c.credit,'sub')
+ }}
+el('span','Choose your platform','k',nav);
+let options=['Perplexity','Claude','Gemini','Notebook','ChatGPT','Universal','Checks','Study','About'];
+options.forEach((k,i)=>{if(i===6)el('span','Use and verify','k sec',nav);let b=btn(nav,'',()=>go(k));b.dataset.key=k;el('small','0'+(i+1),'',b);el('span',({Notebook:'NotebookLM',Universal:'Other AI & APIs',Checks:'Setup checks',Study:'Reading paths',About:'About this edition'})[k]||d.guide[k].title,'',b)});
+render();
+</script></body></html>
