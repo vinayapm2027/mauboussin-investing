@@ -18,11 +18,13 @@ In the desk model year-one NOPAT equals N. For years t = 1 to H, profit is N × 
 
 ## Decision rule
 
-For an internally funded expansion with r above WACC, test g from zero to r and solve only if the target lies inside the attainable value range. Show the endpoints, implied reinvestment, terminal share and price recovered. Repeat at a different duration and at a different return. If r equals WACC this model cannot identify growth from price.
+For an internally funded expansion with r above WACC, test g from zero to r and solve only if the target lies inside the attainable value range. Show the endpoints, implied reinvestment, terminal share and price recovered. Repeat at a different duration and at a different return. If r equals WACC, every feasible path is worth N / WACC. Any other target is impossible. If r falls below WACC, more growth reduces value. Here the fully reinvested path sets the lower bound.
 
 ## Worked example
 
 For DMart’s retrospective ₹3,956.80 reference, 20 investment years at 25% incremental return and 11% WACC require about 24.04% annual profit growth. About 97.2% of model EV comes from continuing value. At 12% WACC the target exceeds the model’s fully reinvested upper bound.
+
+For a hypothetical company with ₹100 crore of year-one profit, an eight-year investment period, a 4% return on new capital and 10% WACC, no growth is worth ₹1,000 crore. Reinvesting 58.23% each year implies 2.33% growth and reproduces ₹800 crore. Ask what could compel that spending and whether existing profit might fall instead. A permanent drop in normalised profit to ₹80 crore with no further growth also gives ₹800 crore. Price alone cannot distinguish these explanations.
 
 **Watch for** · Existing excess returns can persist even with flat profit. Stress erosion of existing cash flows separately. If the price is missing, test an operating break-even condition. If cash flows are negative, use explicit funding and unit scenarios until a normalised base is defensible.
 

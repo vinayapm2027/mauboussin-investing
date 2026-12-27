@@ -1,6 +1,6 @@
 # Company analysis framework library
 
-Start with a decision. Pick the relevant route, identify the information that could reverse your view and record it in the [analysis worksheet](worksheet.md). Each method has a principle, required data, calculation, decision rule, worked example, failure warning and two checks.
+Start with a decision. A route identifies the next analysis to attempt. The planner cannot verify filings, accounting treatments or the quality of a forecast. Select incomplete accounts whenever a material claim or reconciliation is missing. Pick the relevant route, identify the information that could reverse your view and record it in the [analysis worksheet](worksheet.md). Each method has a principle, required data, calculation, decision rule, worked example, failure warning and two checks.
 
 This is an independent application of research by Michael J. Mauboussin and collaborators. The routes, checklists, examples and model conventions are our synthesis. The titles below lead to methods. Research IDs in a method lead to individual readings with original-source links.
 
@@ -16,10 +16,10 @@ This is an independent application of research by Michael J. Mauboussin and coll
 
 ## 2 · Choose what the evidence allows
 
-- **Only operating metrics.** Estimate a unit threshold through [F06](demand.md) or [F07](customers.md). Request costs and the missing accounts. For a lender begin with a funding reconciliation in [F17](lenders.md).
+- **Only operating metrics.** If unit contribution and acquisition cost are known, estimate a unit threshold through [F06](demand.md) or [F07](customers.md). Request costs and the missing accounts. For a lender begin with a funding reconciliation in [F17](lenders.md).
 - **Incomplete accounts.** Build a partial bridge. Keep unsupported line items blank. Decline a return ratio if its numerator, denominator or time basis is missing.
 - **Matched accounts, no price.** Compare returns with opportunity cost in [F10](cost-of-capital.md) or [F17](lenders.md). Find a break-even margin, required utilisation or maximum capital charge. Skip any assertion about what investors have priced in.
-- **Matched accounts and a dated price.** For a profitable operating company, reconcile claims in [F10](cost-of-capital.md) then apply [F11](expectations.md). If no feasible solution exists, show the bounds. For a lender use the separate equity route. For a group establish a value range for each unit before computing any residual.
+- **Matched accounts and a dated price.** Confirm positive normalised profit for year one. For a profitable operating company, reconcile claims in [F10](cost-of-capital.md) then apply [F11](expectations.md). If no feasible solution exists, show the bounds. For a lender use the separate equity route. For a group, list every business and claim. Confirm coverage only after reconciling ownership and values. A material insurer or unresolved unit blocks a group total.
 
 ## 3 · Choose the decision
 

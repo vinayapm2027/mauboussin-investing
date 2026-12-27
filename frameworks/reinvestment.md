@@ -6,7 +6,7 @@
 
 ## Principle
 
-Current profitability combines assets of many ages. [R175](../knowledge/notes/R175-capital-allocation.md) measures a lagged change in returns. A project forecast needs a separate causal account of what the additional capital will buy.
+Current profitability combines assets of many ages. [R175](../knowledge/notes/R175-capital-allocation.md) relates the change in profit to earlier investment. [R154, pp. 22–23](https://www.morganstanley.com/im/publication/insights/articles/article_returnoninvestedcapital.pdf#page=22) cautions against using historical ROIIC as a project return. Do not compare that ratio directly with WACC. Forecast the new project’s cash flows, timing and risks separately.
 
 ## Evidence to gather
 
@@ -22,9 +22,9 @@ If the change in capital is small relative to plausible measurement error, negat
 
 ## Worked example
 
-Profit grows from ₹100 to ₹115 crore. Capital goes ₹500 → ₹600 → ₹900 crore. Lagged ROIIC is 15%, while the contemporaneous calculation gives 5%. If ₹9 crore of the profit gain arose on existing assets, the remaining ₹6 crore is only a starting point for attribution. A 12% growth plan at 20% returns requires reinvesting 60% of NOPAT.
+Profit grows from ₹100 to ₹115 crore. Capital goes ₹500 → ₹600 → ₹900 crore. Lagged ROIIC is 15%, while the contemporaneous calculation gives 5%. If ₹9 crore of the profit gain arose on existing assets, the remaining ₹6 crore is only a starting point for attribution. A 12% growth plan at 20% returns requires reinvesting 60% of NOPAT. At an 8% prospective return, the same growth requires 150%. Every ₹100 crore of profit then needs ₹50 crore of other funding before distributions. Model issuance, borrowing costs and ownership changes before relying on that path.
 
-**Watch for** · A margin recovery on existing capacity can create a spectacular incremental ratio with no repeatable new opportunity. Use return on the next investment above its matched hurdle to support growth value.
+**Watch for** · A margin recovery on existing capacity can create a spectacular incremental ratio with no repeatable new opportunity. For the growth model, estimate the next investment’s prospective return independently of the historical ratio.
 
 ## Checks before relying on the result
 

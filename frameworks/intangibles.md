@@ -6,7 +6,7 @@
 
 ## Principle
 
-Expensing expenditure with durable benefits can depress both recorded capital and profit. Recasting can raise or lower returns. [R155](../knowledge/field-guide/cash-flow-and-accounting.md#r155) shows why an unusually high return may reflect missing assets. Establishing current underinvestment requires operating evidence.
+Expensing expenditure with durable benefits can depress both recorded capital and profit. Recasting can raise or lower returns. [R155](../knowledge/field-guide/cash-flow-and-accounting.md#r155) shows why an unusually high return may reflect missing assets. A lower adjusted return alone cannot establish underinvestment. Compare maintenance needs, product renewal, customer losses and investment opportunities with the costs of restoring them.
 
 ## Evidence to gather
 
@@ -14,7 +14,7 @@ At least one useful life of expenditure by vintage, evidence of continuing benef
 
 ## Calculation
 
-For a simplified after-tax asset, capitalise only qualifying spend net of its same-year tax benefit. Closing asset = opening asset + qualifying after-tax spend − after-tax amortisation. Add the net increase to both NOPAT and net investment, then average the adjusted capital. State whether amortisation starts this year or next. Model future awards as a cost or dilution and treat outstanding claims consistently.
+Under the project’s simplified after-tax convention, capitalise only qualifying spend net of its same-year tax benefit. Closing asset = opening asset + qualifying after-tax spend − after-tax amortisation. Add the net increase to both NOPAT and net investment, then average the adjusted capital. State whether amortisation starts this year or next. Model future awards as a cost or dilution and treat outstanding claims consistently.
 
 ## Decision rule
 

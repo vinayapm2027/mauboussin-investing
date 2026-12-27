@@ -24,7 +24,7 @@ Use an INR nominal rate for INR nominal operating cash flows. Match consolidated
 
 At ₹200 per share and 5 crore shares, equity is ₹1,000 crore. Add ₹250 crore debt and ₹30 crore minority claims and remove ₹80 crore excess cash to get ₹1,200 crore EV. Separately, an illustrative target mix of 80% equity at 12% and 20% debt at 8% with a 25% usable shield gives 10.8%.
 
-**Watch for** · The closing share count and price must use the same split basis. EBITDA can hide replacement costs. Avoid subtracting all cash when the business needs working liquidity or counting debt and leases twice.
+**Watch for** · Record the ownership percentage, valuation date, tax leakage and whether outside equity is a market estimate or a book proxy. A 40% outside interest carried at ₹100 crore but worth ₹600 crore would understate operating EV by ₹500 crore if the book amount were used. A negative accounting balance needs a separate sensitivity. The closing share count and price must use the same split basis. EBITDA can hide replacement costs. Avoid subtracting all cash when the business needs working liquidity or counting debt and leases twice.
 
 ## Checks before relying on the result
 

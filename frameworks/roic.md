@@ -18,7 +18,7 @@ Operating invested capital = operating assets − non-interest-bearing operating
 
 ## Decision rule
 
-When capital changes sharply during a period, use time weights or show the endpoint approximation. When the denominator is tiny or negative, suppress the ranking and examine absolute profit, unit cash flows and the source of financing. Treat a negative charge on negative capital with caution.
+When capital changes sharply during a period, use time weights or show the endpoint approximation. When the denominator is tiny or negative, suppress the ranking and examine absolute profit, unit cash flows and the source of financing. The reference function withholds ROIC, turnover and economic profit if either endpoint is nonpositive or average capital falls below its measurement threshold. Capital moving from −₹100 crore to ₹102 crore averages just ₹1 crore. Dividing ₹120 crore by that average produces a misleading 12,000%. Rebuild the time path and check supplier funding before comparing businesses.
 
 ## Worked example
 

@@ -18,7 +18,7 @@ Expected cohort value per new customer = sum over years of survival probability 
 
 ## Decision rule
 
-If reported retention is measured in rupees, separate price, expansion, downgrades and customer departures. If only two periods are observed, publish the value of those periods and the extra contribution needed to break even. Treat later periods as scenarios.
+If reported retention is measured in rupees, separate price, expansion, downgrades and customer departures. With only sales and a retention percentage, request customer counts, acquisition cost and cash contribution by cohort. Withhold payback and customer value. For example, ₹100 growing to ₹105 could mean the same ten customers spent 5% more, or seven survivors each spent ₹15. If two periods of complete cash data are observed, publish the value of those periods and the extra contribution needed to break even. Treat later periods as scenarios.
 
 ## Worked example
 

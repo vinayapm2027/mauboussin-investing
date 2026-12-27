@@ -6,10 +6,19 @@ const routeOptions = {
   price: {missing:'No usable price', dated:'Dated price or transaction'},
   question: {business:'Business economics', growth:'Growth and advantage', capital:'Capital allocation', price:'What does the price require?'}
 };
-function analysisPlan({business,data,price,question}) {
+// Additional evidence gates. A complete set of accounts alone never passes these tests.
+const evidenceOptions={
+  profitTest:{unknown:'Profit base unverified',positive:'Positive normalised NOPAT verified',nonpositive:'Loss or break-even'},
+  unitTest:{unchecked:'Units or claims unverified',operating:'All operating units and claims reconciled',
+    lender:'Includes a lender with reconciled common equity and all claims matched',
+    specialist:'Includes an insurer or a material unit without a suitable valuation'}
+};
+function analysisPlan({business,data,price,question,profitTest='unknown',unitTest='unchecked'}) {
   const inputs={business,data,price,question};
   for (const [key,choices] of Object.entries(routeOptions))
     if (!Object.hasOwn(choices, inputs[key])) throw new RangeError('Choose a valid '+key);
+  for(const [key,choice] of Object.entries({profitTest,unitTest}))
+    if(!Object.hasOwn(evidenceOptions[key],choice))throw new RangeError('Check '+key);
   const valued=price==='dated', complete=data==='complete';
   const ids=[],limits=[],add=(...ns)=>ns.forEach(n=>{
     const id='F'+String(n).padStart(2,'0');
@@ -24,15 +33,19 @@ function analysisPlan({business,data,price,question}) {
   }else{
     if(business==='mixed'){
       add(18);
-      mode=complete&&valued?'parts':'segment';
+      const ready=unitTest==='lender'||unitTest==='operating';
+      if(unitTest==='lender')add(17);
+      if(!ready)limits.push('Stop group valuation. List each unit, ownership percentage, applicable model, outside claim and any missing evidence.');
+      if(unitTest==='specialist')limits.push('Require a separate specialist assessment. Never enter a missing value as zero.');
+      mode=complete&&valued&&ready?'parts':'segment';
       output=mode==='parts'?'Value units separately and reconcile claims to parent equity.':'Build a segment and ownership bridge. Identify any unvalued unit.';
-      limits.push('Run a separate route for each material unit. Withhold a group total while a material unit or elimination is missing.');
+      limits.push('Run a separate route for each material unit. Count outside ownership once. Withhold a group total while any material unit, ownership claim, parent cost or elimination is missing.');
     }else if(business==='lender'){
       add(17);
       mode=complete&&valued?'residual':complete?'equity':'funding';
       output=mode==='residual'?'Reverse-test equity expectations using opening book and residual income.':
-        mode==='equity'?'Test historical ROE, credit costs and equity requirements.':'Reconcile loan, funding and capital definitions. Request matching equity and profit.';
-      limits.push('Keep interest in operations. Omit industrial EV, WACC and ROIC. Match each risk ratio to its own requirement.');
+        mode==='equity'?'Test historical ROE, credit costs and equity requirements.':'Reconcile loan, funding and capital definitions. Request opening and closing common equity, attributable profit and all changes in book value.';
+      limits.push('Withhold residual income until the common equity roll-forward reconciles. Keep interest in operations. Omit industrial EV, WACC and ROIC. Match each risk ratio to its own requirement.');
     }else{
       if(data!=='units')add(1);
       if(business==='customer')add(7);
@@ -42,13 +55,17 @@ function analysisPlan({business,data,price,question}) {
         add(3,4,5);
         if(question==='capital')add(8,9);
         add(10);
-        if(valued)add(11);
-        mode=valued?'reverse':'operations';
-        output=valued?'Solve for one price-implied driver. Reprice and stress the solution.':'Estimate returns and solve for an operating threshold.';
+        const canSolve=valued&&profitTest==='positive';
+        if(canSolve)add(11);
+        mode=canSolve?'reverse':'operations';
+        if(valued&&!canSolve)limits.push('Stop reverse DCF. Reconcile normalised profit, unit economics, cash runway and funding needs first.');
+        output=canSolve?'Solve for one price-implied driver. Reprice and stress the solution.':'Estimate returns and solve for an operating threshold.';
         limits.push('Use a normalised positive profit base and matched claims before reverse DCF. Withheld ratios stay blank.');
       }else{
+        if(data==='partial')add(3);
         mode=business==='customer'?'cohort':'threshold';
-        output=mode==='cohort'?'Test cohort survival and acquisition payback. Identify the missing costs.':'Compute a unit, capacity or margin threshold with available evidence.';
+        output=mode==='cohort'?'Describe retention and revenue. Test survival only with matched customer cohorts.':'Compute a unit, capacity or margin threshold with available evidence.';
+        if(mode==='cohort')limits.push('Withhold payback and customer value until acquisition cost, survival and cash contribution are documented. Revenue retention alone cannot identify customer churn.');
         limits.push('Withhold unsupported ROIC, incremental returns, free cash flow and valuation. A quote cannot fill missing accounts.');
       }
     }
@@ -62,11 +79,12 @@ function analysisPlan({business,data,price,question}) {
       capital:{lender:'Stress credit losses and required buffers before evaluating a distribution.',mixed:'Compare alternative uses of parent cash after holding-company commitments.',default:'Compare the best alternative project with a payout, allowing for lost liquidity.'},
       price:{lender:'Keep the required equity return separate from the cost of deposits.',mixed:'Identify which segment bears the unexplained part of the price.',default:'Change one driver at a time and test whether another combination fits.'}
     }[question];
-    if(question!=='price'||(complete&&valued))limits.push(focus[business]||focus.default);
-    if(question==='price'&&(!complete||!valued))limits.push('A price conclusion is blocked. List the specific missing inputs before solving.');
+    const priced=['parts','residual','reverse'].includes(mode);
+    if(question!=='price'||priced)limits.push(focus[business]||focus.default);
+    if(question==='price'&&!priced)limits.push('A price conclusion is blocked. List the specific missing inputs before solving.');
     if(question==='capital'&&!complete)limits.push('Compare the evidence required for each use of funds. Withhold the ranking pending cost and funding data.');
     add(12,13);
-    if(valued&&complete)add(14);
+    if(priced)add(14);
     add(16,15);
   }
   return {mode,output,limits,ids};
@@ -78,22 +96,27 @@ function requireCondition(ok,msg){if(!ok)throw new RangeError(msg);}
 function measureReturns({profit,sales,opening,closing,rate,previousProfit,earliest,uncertainty=0}){
   finite(profit,sales,opening,closing,rate,uncertainty);
   requireCondition(rate>=0&&sales>0&&uncertainty>=0,'Review sales, rate and uncertainty');
-  const average=(opening+closing)/2,stable=average>uncertainty;
+  // Project screen for cancellation and very small denominators, independent of currency units.
+  const floor=Math.max(uncertainty,1e-6*Math.max(sales,Math.abs(opening),Math.abs(closing)));
+  const average=opening/2+closing/2,stable=opening>0&&closing>0&&average>floor;
+  const warning=stable?null:'Review zero, negative or immaterial capital before using returns';
   let lagged=null;
   if(previousProfit!=null&&earliest!=null){
     finite(previousProfit,earliest);
     const change=opening-earliest;
-    if(change>uncertainty)lagged=(profit-previousProfit)/change;
+    if(earliest>0&&opening>0&&change>Math.max(uncertainty,1e-6*Math.max(opening,earliest)))lagged=(profit-previousProfit)/change;
   }
-  return {average,margin:profit/sales,turnover:stable?sales/average:null,
+  return {average,floor,warning,margin:profit/sales,turnover:stable?sales/average:null,
     roic:stable?profit/average:null,economicProfit:stable?profit-rate*average:null,lagged};
 }
-function bridge({price,shares,debt,preferred,minorities,other,cash,stakes}){
+function bridge({price,shares,debt,preferred,minorities,minorityBasis,other,cash,stakes}){
   finite(price,shares,debt,preferred,minorities,other,cash,stakes);
   requireCondition(price>0&&shares>0&&Math.min(debt,preferred,other,cash,stakes)>=0,'Review equity and claim signs');
-  // Minorities may be negative in a disclosed book-value proxy. Explain the treatment.
+  if(minorities!==0)requireCondition(minorityBasis==='market'||minorityBasis==='book-proxy','Declare the minority valuation basis');
+  requireCondition(minorities>=0||minorityBasis==='book-proxy','A signed book proxy is not a market value');
   const adjustment=debt+preferred+minorities+other-cash-stakes;
-  return {enterprise:price*shares+adjustment,adjustment};
+  return {enterprise:price*shares+adjustment,adjustment,minorityBasis:minorities===0?'none':minorityBasis,
+    warning:minorityBasis==='book-proxy'?'Reprice outside ownership before interpreting market value':null};
 }
 function reverseDCF({profit,enterprise,rate,incremental,years}){
   finite(profit,enterprise,rate,incremental,years);
@@ -110,20 +133,32 @@ function reverseDCF({profit,enterprise,rate,incremental,years}){
     finite(tail,total);
     return {total,tail};
   }
-  const flat=value(0).total,full=value(incremental).total;
+  // Compare with the nearby endpoint only. On long horizons the far
+  // endpoint can be trillions of times larger than a legitimate target.
+  const flat=profit/rate,full=value(incremental).total;
+  finite(flat,full);
+  requireCondition(flat>0&&full>0,'Rescale inputs before comparing endpoints');
   const range={low:Math.min(flat,full),high:Math.max(flat,full)};
-  const eps=1e-10*Math.max(flat,full,enterprise);
-  if(enterprise<range.low-eps||enterprise>range.high+eps)
+  const near=(x,y,tolerance=1e-12)=>Math.abs(x-y)<=tolerance*Math.max(x,y);
+  const atFlat=near(enterprise,flat),atFull=near(enterprise,full);
+  if(!atFlat&&!atFull&&(enterprise<range.low||enterprise>range.high))
     return {...range,status:'out-of-range',growth:null};
-  if(Math.abs(flat-full)<eps)return {...range,status:'indeterminate',growth:null};
+  if(near(flat,full,1e-10))return {...range,status:'indeterminate',growth:null};
   let a=0,b=incremental;
-  for(let i=0;i<90;i++){
-    const g=(a+b)/2;
+  for(let i=0;!atFlat&&!atFull&&i<90;i++){
+    const g=a+(b-a)/2;
+    if(g===a||g===b)break;
     if((value(g).total<enterprise)===(full>flat))a=g;else b=g;
   }
-  const growth=(a+b)/2,{total,tail}=value(growth);
+  const error=g=>Math.abs(value(g).total-enterprise);
+  const growth=atFlat?0:atFull?incremental:error(a)<=error(b)?a:b;
+  const {total,tail}=value(growth);
+  if(!near(total,enterprise,1e-10))
+    return {...range,status:'precision-limit',growth:null};
+  const scale=(1+growth)**years;
+  finite(scale);
   return {...range,status:'solved',growth,reinvestment:growth/incremental,
-    repriced:total,terminalShare:tail/total,scale:(1+growth)**years};
+    repriced:total,terminalShare:tail/total,scale};
 }
 function updateProbability(prior,signalIfTrue,signalIfFalse){
   finite(prior,signalIfTrue,signalIfFalse);
@@ -146,15 +181,23 @@ function residualIncome({opening,rate,years,tailPVAtEnd}){
   requireCondition(opening>0&&rate>0&&Array.isArray(years)&&years.length>0,'Review opening book, equity charge or periods');
   let book=opening,pv=0,discount=1;
   const schedule=[];
-  for(const {profit,dividend,netIssue} of years){
+  for(const {profit,dividend,netIssue,minimumBook,reportedClosing} of years){
     finite(profit,dividend,netIssue);
     requireCondition(dividend>=0,'Invalid dividend');
     const residual=profit-rate*book;
     discount/=1+rate;pv+=residual*discount;
     const closing=book+profit-dividend+netIssue;
     requireCondition(closing>0,'Rebuild the recapitalisation and loss path');
+    if(minimumBook!==undefined){
+      finite(minimumBook);
+      requireCondition(minimumBook>=0&&closing>=minimumBook,'Distribution breaches supplied common equity floor');
+    }
+    if(reportedClosing!==undefined){
+      finite(reportedClosing);
+      requireCondition(Math.abs(closing-reportedClosing)<=1e-9*Math.abs(closing),'Reconcile other equity movements first');
+    }
     schedule.push({book,residual,closing});book=closing;
   }
   return {schedule,equity:opening+pv+discount*tailPVAtEnd};
 }
-export {routeOptions,analysisPlan,measureReturns,bridge,reverseDCF,updateProbability,scenarioValue,residualIncome};
+export {routeOptions,evidenceOptions,analysisPlan,measureReturns,bridge,reverseDCF,updateProbability,scenarioValue,residualIncome};

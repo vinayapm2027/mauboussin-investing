@@ -18,11 +18,11 @@ Segment economic profit = NOPAT − matched capital cost × average segment IC. 
 
 ## Decision rule
 
-If a group mixes a bank with an industrial business, value the bank on equity and the industrial business on operating EV. If only segment margins are disclosed, provide a margin bridge and withhold segment ROIC. Reconcile every perimeter change and allocation residual.
+If a group mixes a bank with an industrial business, value the bank on equity and the industrial business on operating EV. If only segment margins are disclosed, provide a margin bridge and withhold segment ROIC. Reconcile every perimeter change and allocation residual. If the group also owns a material insurer, stop at the subtotal until underwriting, reserves and solvency support a separate value. Never assign zero to a missing stake.
 
 ## Worked example
 
-Titan jewellery’s Q4 decline of about 100 basis points splits into approximately 49.5 from within-geography margins, 50.0 from changed weights and 0.8 from rounding. For a separate group illustration, ₹500 crore operating EV less ₹80 crore unit debt, plus a 60% stake in ₹200 crore lender equity less ₹20 crore parent costs at present value, gives ₹520 crore.
+Titan jewellery’s Q4 decline of about 100 basis points splits into approximately 49.5 from within-geography margins, 50.0 from changed weights and 0.8 from rounding. For a separate group illustration, ₹500 crore operating EV less ₹80 crore unit debt, plus a 60% stake in ₹200 crore lender equity less ₹20 crore parent costs at present value, gives ₹520 crore. The same result follows from including ₹200 crore of lender equity and deducting the outside owners’ ₹80 crore once. Deducting it again after using ₹120 crore would understate the result by ₹80 crore.
 
 **Watch for** · If using 100% of a subsidiary’s value deduct the outside owners’ claims. If using a proportionate equity stake, omit a second minority deduction. A consolidated margin change cannot isolate an undisclosed acquisition EBIT.
 

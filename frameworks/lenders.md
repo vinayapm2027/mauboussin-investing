@@ -6,7 +6,7 @@
 
 ## Principle
 
-Deposits and borrowing are operating inputs for a lender. Use common equity and risk capacity. This is the project’s extension of opportunity-cost reasoning. [R160](../knowledge/field-guide/returns-and-growth.md#r160) excludes financial firms from its industrial comparison.
+[R154, p. 27](https://www.morganstanley.com/im/publication/insights/articles/article_returnoninvestedcapital.pdf#page=27) treats financing as part of banking operations and uses equity returns for financial firms. Our residual-income calculation extends this principle. It requires its own evidence on equity movements and risk capacity. [R160](../knowledge/field-guide/returns-and-growth.md#r160) excludes financial firms from its industrial comparison.
 
 ## Evidence to gather
 
@@ -18,11 +18,13 @@ Historical ROE = attributable profit / average comparable equity. Forecast resid
 
 ## Decision rule
 
-When earnings or capital contain exceptional items, show both reported and normalised paths. Compare CET1 only with a matched CET1 threshold. Analyse total capital separately. For a non-bank lender use its own applicable funding and capital rules. For an insurer stop and obtain underwriting, reserves and solvency evidence.
+Check that opening book plus earnings and net share issues, less dividends and adjusted for other equity movements, equals reported closing common book. If any material movement is unexplained, withhold the equity estimate. When earnings or capital contain exceptional items, show both reported and normalised paths. Compare CET1 only with a matched CET1 threshold. Analyse total capital separately. For a non-bank lender use its own applicable funding and capital rules. For an insurer stop and obtain underwriting, reserves and solvency evidence.
 
 ## Worked example
 
 HDFC Bank’s FY26 standalone ₹74,671.29 crore against ₹5,27,987.61 crore average paid-up capital plus reserves gives 14.14%. The historical surplus at an assumed 13% is ₹6,033 crore. For a forward example, ₹15 crore profit on ₹100 crore opening equity at a 13% charge produces ₹2 crore residual income.
+
+Suppose profits remain ₹15 crore in year two. Dividends of ₹5 crore and ₹4 crore and no other book movements leave ₹110 crore and ₹121 crore at the two year-ends. Year two earns ₹0.70 crore above the charge. With zero excess returns thereafter, opening book plus discounted residuals gives ₹102.32 crore. Discounting ₹5 crore in year one and ₹125 crore in year two gives the same amount. The ₹121 crore closing book belongs only in the second calculation.
 
 **Watch for** · A two-date average can differ from the issuer’s reported convention. Never substitute the historical average for opening equity in a forward model. Test distribution capacity against growth, losses and buffers. Industrial EV and WACC shortcuts are inappropriate here.
 

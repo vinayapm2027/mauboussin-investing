@@ -42,15 +42,30 @@ On 27 December 2026 one additional Perplexity Max Model Council session used GPT
 
 Run `python tests/catalogue.py`, `node examples/dmart.mjs`, `node examples/india.mjs` and `node examples/costco.mjs`. Discounting economic profits is an algebraic cross-check on implementation. It cannot validate business assumptions. Use Council at milestones and for material disputes. Use calculations and direct evidence checks on every change.
 
-## M4 · Framework checks
+## M4 · Framework review · 27 December 2026
 
-The [framework library](../frameworks/index.md) assigns one primary reading list to each of 184 archive entries. The five Council-supported entries remain separate from primary evidence. The routes and worked examples are the project’s synthesis. F17 and F18 are applications to lenders and groups.
+One Perplexity Max Model Council session reviewed [the published M4 version](https://github.com/vinayapm2027/mauboussin-investing/tree/e91b7a3467b30b0a60142d78fa3e90c5a73d7dc1/frameworks). GPT-6.3 Astra, Claude Opus 5.5 and Gemini Neon each reported inspecting the engine, formulas, index, test file, catalogue and seven priority methods. They consulted R154, R155, R160, R175, R178 and R179. Astra used raw files when the directory page failed. Opus used alternate report copies where necessary. Reviewers traced code and independently calculated examples. The project ran the tests locally. The Council did not re-audit the company filings or every historical interpretation.
 
-The independent calculation in [the tests](../tests/frameworks.mjs) starts with book capital, adds present values of annual economic profit charged on opening book, then adds the residual profit tail. It compares the resulting EV with direct discounted cash flow for 96 combinations of horizon, rate, return and reinvestment. Zero-spread and infeasible targets receive separate tests. Historical return measures use average capital while the forward residual model uses opening capital.
+### Findings and decisions
 
-Run `node tests/frameworks.mjs` alongside the M3 checks. The test enumerates 120 combinations of business, available evidence, price and question. This count represents rule combinations. Company examples remain a separate check. The tests cover the 18 methods, 36 checks, six case links, 184 primary assignments, the dated DMart and Costco examples, and adverse inputs. The arithmetic cannot establish that a forecast or accounting adjustment is commercially sound.
+| Issue | Decision and verification |
+|---|---|
+| False solution · high | All three identified a tolerance tied to the largest attainable value. We reproduced the old result. With profit 100, a 10% hurdle, 60% incremental return and 80 years, the old solver accepted a target of 500 and returned about 1,000. It now tests each boundary locally, verifies the final price and withholds a result when precision is insufficient. |
+| Unstable returns | Opus and Gemini flagged tiny denominators. [F02](../frameworks/roic.md) withholds a 12,000% result when capital moves from −100 to 102. The relative floor is a project convention. Analysts still supply uncertainty. |
+| Evidence and ownership | Astra flagged loss-making operators. Opus and Gemini challenged mixed groups. The planner now asks for verified profit or unit coverage. An insurer, missing claims or unverified group coverage blocks a group total. In [F18](../frameworks/segments.md) both ownership approaches give 520. The lender stake enters once. |
+| Minority interests | All three requested clearer assumptions. We retained a signed balance only as an explicit book proxy with a warning. A negative market estimate is rejected. [F10](../frameworks/cost-of-capital.md) shows the effect of replacing book with an economic estimate. |
+| Lenders | Opus identified direct support for the equity approach in R154. [F17](../frameworks/lenders.md) separately labels our residual-income extension. With opening equity 100, earnings of 15 in each year, dividends of 5 and 4, a 13% charge and no further excess returns, both methods give 102.3181. Tests include net issues, a terminal residual, a supplied capital floor and a closing-book mismatch. |
+| ROIIC | The reviewers agreed on the lag. Gemini identified the missing warning in R154. [F04](../frameworks/reinvestment.md) distinguishes the lagged 15% from the contemporaneous 5%. Neither is a project hurdle test. |
+| Continuing value | Astra accepted the flat-profit convention. Opus wanted broader sensitivities. Gemini preferred fade. We kept the stated model after checking R178, p. 34. [F11](../frameworks/expectations.md) and [the formula reference](../frameworks/formulas.md) separate returns on future investment from erosion of existing profit. |
+| Intangibles and funding | We added [F03](../frameworks/intangibles.md) to partial operating accounts and verified that the worked adjustment leaves free cash flow unchanged. No useful life, external financing or Indian tax rule is assumed automatically. F04 shows the funding gap. |
 
-For a separate external challenge, ask reviewers to test the underinvestment inference, lag choices, zero-spread case, treatment of changing minority claims, residual-income timing, incomplete lender data and acquisition mix. No M4 Model Council opinion is represented here.
+### What the checks establish
+
+For profit 100, eight years and a 10% hurdle, a 10% incremental return leaves growth indeterminate at 1,000 and makes 1,050 infeasible. With a 4% incremental return, a target of 800 implies 2.329% growth and 58.23% reinvestment. A permanent fall to 80 profit also fits 800 with no growth. A match does not prove the cause.
+
+- [Framework tests](../tests/frameworks.mjs) enumerate 120 base selections with qualifying evidence where required, then test the additional evidence restrictions separately. The 36 checks are prompts on 18 pages. Each of 184 readings has one primary assignment. Five still rely on Council evidence. These counts measure structure and coverage.
+- The 96 economic-profit paths compare opening capital plus discounted residuals and tail with cash flow. They share the same economic assumptions. The new [independent valuation tests](https://github.com/vinayapm2027/mauboussin-investing/blob/main/tests/valuation.py) use an 80-digit growing-annuity calculation over 1–100 years. Of 1,890 cases, 1,260 reproduce a unique solution, 540 are infeasible and 90 are indeterminate.
+- Run `node tests/frameworks.mjs` and `python tests/valuation.py` in addition to the catalogue and six case checks. A selected route cannot certify that an analyst has reconciled the underlying filings.
 
 ## Choose the review method
 

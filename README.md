@@ -2,7 +2,7 @@
 
 An independent guide to analyzing businesses with research by Michael J. Mauboussin and collaborators. No affiliation with the authors or their employers. Original reports remain with their publishers.
 
-**M4 · Analytical framework library · 27 December 2026**
+**M4 · Analytical framework library · Council review completed 27 December 2026**
 
 [Choose an analytical framework](frameworks/index.md) · [Use the decision memo](frameworks/worksheet.md) · [Start with the five Indian cases](examples/india-guide.md) · [Explore the research map](knowledge/atlas.md) · [Browse all 184 records](knowledge/research.csv) · [Use the analysis workflow](pilot/analysis.md) · [Audit the evidence](docs/coverage.md) · [Review decisions](docs/review.md)
 
@@ -54,6 +54,6 @@ Start with [the 1997 paper](knowledge/notes/R002-competitive-advantage-period.md
 
 ## Reproducibility
 
-Use Python 3 and Node.js 18 or newer, with no third-party packages. From the repository root run `python tests/catalogue.py`, `node tests/frameworks.mjs`, `node examples/dmart.mjs`, `node examples/india.mjs` and `node examples/costco.mjs`. The checks cover the catalogue, note links, assumptions and model arithmetic. See [the review protocol](docs/review.md) for judgments that require primary-source evidence.
+Use Python 3 and Node.js 18 or newer, with no third-party packages. From the repository root run `python tests/catalogue.py`, `node tests/frameworks.mjs`, `python tests/valuation.py`, `node examples/dmart.mjs`, `node examples/india.mjs` and `node examples/costco.mjs`. The checks cover the catalogue, note links, assumptions and model arithmetic. See [the review protocol](docs/review.md) for judgments that require primary-source evidence.
 
 The index credits Kevin Gee and Mayur Jain as described on the author’s site. Paper-specific attribution appears in the notes. No source PDFs are redistributed. For education only.
