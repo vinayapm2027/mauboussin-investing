@@ -1,6 +1,6 @@
 # Milestone review protocol
 
-**27 December 2026 · Three Model Council reviews completed.** Perplexity Max ran the catalogue, methods and India questions in separate sessions, each with GPT-6.3 Astra, Claude Opus 5.5 and Gemini 4 Neon. Inputs were public links and review questions. The first two used the [original M1–M2 revision](https://github.com/vinayapm2027/mauboussin-investing/tree/e1779726c85429fb149fbc4141f3a6f890398d7d). The third tested the DMart numbers and assumptions against public filings before publication. Private session links and raw responses stay outside this repository.
+**M1 and M2 · 27 December 2026 · Three Model Council reviews completed.** Perplexity Max ran the catalogue, methods and India questions in separate sessions, each with GPT-6.3 Astra, Claude Opus 5.5 and Gemini 4 Neon. Inputs were public links and review questions. The first two used the [original M1–M2 revision](https://github.com/vinayapm2027/mauboussin-investing/tree/e1779726c85429fb149fbc4141f3a6f890398d7d). The third tested the DMart numbers and assumptions against public filings before publication. Private session links and raw responses stay outside this repository.
 
 ## Decisions after the reviews
 
@@ -22,9 +22,25 @@ All three reproduced the supplied baseline financial calculations. Astra caution
 
 All three flagged bank deposits. Removing the three deposit lines reduces lagged ROIIC from 11.51% to 8.68%. We retain both definitions and an intermediate test. At full reinvestment for 20 years, the exact maximum is (1.25 ÷ 1.11) raised to 20, divided by 0.11, or 97.80×. This rejects one model's 98.18×. We checked the price with two historical services. An exchange daily file and store-level cash returns remain outstanding.
 
+## 4 · M3 knowledge base and India applications
+
+On 27 December 2026 one additional Perplexity Max Model Council session used GPT-6.3 Astra, Claude Opus 5.5 and Gemini Neon. It checked five difficult early PDFs, four recent interpretations and the four new India calculations against public material. This was a targeted challenge using the [M2 catalogue](https://github.com/vinayapm2027/mauboussin-investing/tree/78b6a8f9f72b86cbd50879485b1f60c8765ee787) and issuer disclosures. It covered nine papers, with no exhaustive independent review of the 174 finished notes. The four individual and combined review artefacts remain in the private session.
+
+**Accepted evidence.** All three models reported opening the five [priority originals](coverage.md) and agreed on dates, credits and counts. We carry these as Council evidence, separately labelled in every view. The models confirmed the four supplied company calculations. Some reviewers needed alternate copies for Asian Paints and HDFC Bank. Astra received public copies from the coordinator, so the retrieval paths were partly shared. Our calculations use the company or exchange documents linked in the cases.
+
+**Disagreements and decisions**
+
+- [R155](../knowledge/field-guide/cash-flow-and-accounting.md#r155) and [R160](../knowledge/field-guide/returns-and-growth.md#r160) · Astra considered underinvestment a possible explanation for very high ROIC. Opus and Neon highlighted the opposite mechanism. Heavy historical investment may be missing from recorded capital. The workflow now separates that accounting question from evidence of inadequate current spending.
+- [R153](../knowledge/field-guide/competitive-strategy.md#r153) and [R167](../knowledge/field-guide/valuation-and-expectations.md#r167) · A share outcome cannot identify low costs by itself. The distinction between pre-financing and post-financing metrics is in the multiples research. The broader reconciliation of leases, minority interests and cash is a project application. The bank route is also our extension.
+- [R025](../knowledge/field-guide/valuation-and-expectations.md#r025) · Opus questioned the historical reconciliation. Astra distinguished forward sensitivities from retrospective attribution. We leave the proprietary split unreplicated.
+- [Asian Paints](../examples/asian-paints.md) · The published value and volume changes support a realisation proxy. Mix and discounts cannot be separated from aggregate totals.
+- [Titan](../examples/titan.md) · Explanations differed on the scale of the acquisition impact. Our geographic bridge isolates mix and margins and reconciles rounding. Damas EBIT remains unknown.
+- [HDFC Bank](../examples/hdfc-bank.md) · Different equity definitions produced different returns. We show two reproducible proxies. The bank’s detailed averaging convention remains unresolved. A sale gain and floating provision warrant joint scrutiny.
+- [Maruti Suzuki](../examples/maruti-suzuki.md) · The share of unit growth is observable. Export profit is missing. Our contribution crossover is a scenario, with no implied management forecast.
+
 ### Retest and use
 
-Run `python tests/catalogue.py`, `node examples/dmart.mjs` and `node examples/costco.mjs`. Discounting economic profits is an algebraic cross-check on implementation. It cannot validate business assumptions. Use Council at milestones and for material disputes. Use calculations and direct evidence checks on every change.
+Run `python tests/catalogue.py`, `node examples/dmart.mjs`, `node examples/india.mjs` and `node examples/costco.mjs`. Discounting economic profits is an algebraic cross-check on implementation. It cannot validate business assumptions. Use Council at milestones and for material disputes. Use calculations and direct evidence checks on every change.
 
 ## Choose the review method
 

@@ -37,3 +37,5 @@ If the argument rests on structural change, name a leading indicator and specify
 - [R078 · How can a sound company disappoint investors?](R078-the-importance-of-expectations.md)
 - [R084 · Would the same decision get the same grade after a loss?](R084-outcome-bias-and-the-interpreter.md)
 - [R178 · How long must new investment remain unusually productive?](R178-competitive-advantage-period.md)
+
+**Applications** · [DMart](../../examples/dmart.md)

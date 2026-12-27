@@ -37,3 +37,5 @@ Reconcile enterprise value to equity. Mark every debt, pension, lease, option an
 - [R002 · What duration does the price require?](R002-competitive-advantage-period.md)
 - [R131 · Can two identical EBITDA figures deserve different multiples?](R131-what-does-an-ev-ebitda-multiple-mean.md)
 - [R178 · How long must new investment remain unusually productive?](R178-competitive-advantage-period.md)
+
+**Applications** · [Costco](../../examples/costco.md)

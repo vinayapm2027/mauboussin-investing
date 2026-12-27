@@ -37,3 +37,5 @@ For every additional five years of excess returns, identify a reinvestment oppor
 - [R002 · What duration does the price require?](R002-competitive-advantage-period.md)
 - [R059 · What is the terminal value assuming?](R059-common-errors-in-dcf-models.md)
 - [R179 · When should an extraordinary forecast override history?](R179-bayes-and-base-rates-2-0.md)
+
+**Applications** · [DMart](../../examples/dmart.md)

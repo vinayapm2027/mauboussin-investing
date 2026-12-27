@@ -37,3 +37,5 @@ Ask which peer would still look inexpensive if the entire asset base had to be r
 - [R059 · What is the terminal value assuming?](R059-common-errors-in-dcf-models.md)
 - [R154 · Which capital actually produced the profit?](R154-return-on-invested-capital.md)
 - [R175 · Where should the next dollar go?](R175-capital-allocation.md)
+
+**Applications** · [Costco](../../examples/costco.md)

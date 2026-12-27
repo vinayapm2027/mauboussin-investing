@@ -37,3 +37,5 @@ What would a well-funded rival have to sacrifice to match the offer? Shorten the
 - [R154 · Which capital actually produced the profit?](R154-return-on-invested-capital.md)
 - [R002 · What duration does the price require?](R002-competitive-advantage-period.md)
 - [R178 · How long must new investment remain unusually productive?](R178-competitive-advantage-period.md)
+
+**Applications** · [Asian Paints](../../examples/asian-paints.md) · [DMart](../../examples/dmart.md)

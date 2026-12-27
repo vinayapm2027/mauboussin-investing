@@ -1,6 +1,6 @@
 # How much profitable growth does a price require?
 
-A synthesis of ten reports. This sequence and its decision rules are the project’s own interpretation.
+The ten foundation reports lead into the [research map](atlas.md) and [India guide](../examples/india-guide.md). This sequence and its decision rules are the project’s own interpretation.
 
 ## 1 · Measure the economics of the existing business
 

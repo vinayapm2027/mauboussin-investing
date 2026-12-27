@@ -37,3 +37,5 @@ Which assumption differs from the price-implied case, what evidence supports the
 - [R002 · What duration does the price require?](R002-competitive-advantage-period.md)
 - [R154 · Which capital actually produced the profit?](R154-return-on-invested-capital.md)
 - [R179 · When should an extraordinary forecast override history?](R179-bayes-and-base-rates-2-0.md)
+
+**Applications** · [Costco](../../examples/costco.md)

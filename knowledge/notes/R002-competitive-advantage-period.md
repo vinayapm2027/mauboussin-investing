@@ -37,3 +37,5 @@ If a new competitor offers the same prices, which cash flows change first? Write
 - [R078 · How can a sound company disappoint investors?](R078-the-importance-of-expectations.md)
 - [R178 · How long must new investment remain unusually productive?](R178-competitive-advantage-period.md)
 - [R170 · Why should customers stay and competitors fail to copy?](R170-measuring-the-moat.md)
+
+**Applications** · [DMart](../../examples/dmart.md)

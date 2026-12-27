@@ -37,3 +37,5 @@ For repeated binary forecasts, track the mean squared probability error, (p − 
 - [R179 · When should an extraordinary forecast override history?](R179-bayes-and-base-rates-2-0.md)
 - [R175 · Where should the next dollar go?](R175-capital-allocation.md)
 - [R078 · How can a sound company disappoint investors?](R078-the-importance-of-expectations.md)
+
+**Applications** · [Costco](../../examples/costco.md)

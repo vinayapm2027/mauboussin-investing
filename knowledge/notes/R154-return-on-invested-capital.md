@@ -37,3 +37,5 @@ Would this company still look exceptional if it bought the customer relationship
 - [R131 · Can two identical EBITDA figures deserve different multiples?](R131-what-does-an-ev-ebitda-multiple-mean.md)
 - [R175 · Where should the next dollar go?](R175-capital-allocation.md)
 - [R170 · Why should customers stay and competitors fail to copy?](R170-measuring-the-moat.md)
+
+**Applications** · [DMart](../../examples/dmart.md)

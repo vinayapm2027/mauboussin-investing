@@ -35,4 +35,29 @@ for p in root.rglob("*.md"):
         if href.startswith(("http:", "https:", "#")):
             continue
         assert (p.parent/href.split("#")[0]).exists(), (p, href)
-print("Passed: 184 distinct archive rows, 10 linked studies, 386 PDF pages, 5 venues and local links.")
+
+from collections import Counter
+assert Counter(r['study'] for r in rows) == {'Pilot note':10,'Research note':169,'Council evidence':5}
+council={r['id'] for r in rows if r['study']=='Council evidence'}
+assert council=={'R015','R017','R024','R025','R027'}
+byid={r['id']:r for r in rows}
+chapters=list((root/'knowledge/field-guide').glob('*.md'))
+assert len(chapters)==len({r['topic'] for r in rows})==11
+found=set()
+for p in chapters:
+    raw=p.read_text(encoding="utf-8")
+    for rid,body in re.findall(r"^## (R\d{3})\n(.*?)(?=^## R\d{3}|\Z)",raw,re.M|re.S):
+        r=byid[rid]
+        assert rid not in found and rid not in pilot
+        found.add(rid)
+        assert raw.startswith('# '+r["topic"]+'\n') and r['title'] in body
+        assert r['url'].split('#')[0] in body and r['evidence'].split('#')[0] in body
+        assert ('Council reconstruction' in body)==(rid in council)
+        for label in ['Reading','Analyst test','Challenge','Read next']:
+            assert body.count('**'+label+'**')==1,(rid,label)
+        assert set(re.findall(r'\[(R\d{3})\]',body))==set(r['related'].split(' | ')),rid
+assert found|pilot==ids
+for p in root.rglob('*.md'):
+    for path,rid in re.findall(r'\]\(([^)#]+\.md)#(r\d{3})\)',p.read_text(encoding='utf-8')):
+        assert '\n## '+rid.upper()+'\n' in (p.parent/path).read_text(encoding='utf-8'),(p,path,rid)
+print('Passed 184 unique readings, 11 themes, 5 Council labels, archive links, related IDs and chapter anchors.')

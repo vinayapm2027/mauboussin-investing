@@ -37,3 +37,5 @@ Does the decision still work with a two-year delay, a lower contribution margin 
 - [R154 · Which capital actually produced the profit?](R154-return-on-invested-capital.md)
 - [R084 · Would the same decision get the same grade after a loss?](R084-outcome-bias-and-the-interpreter.md)
 - [R178 · How long must new investment remain unusually productive?](R178-competitive-advantage-period.md)
+
+**Applications** · [DMart](../../examples/dmart.md)
